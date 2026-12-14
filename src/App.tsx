@@ -1,4 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { lazy as reactLazy, Suspense, type ComponentType } from 'react'
+
+// Жаңа нұсқа жарияланғаннан кейін ескі кэштегі бет жоқ файлды сұраса — бетті бір рет өздігінен жаңарту
+function lazy<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
+  return reactLazy(() => load().then((m) => { sessionStorage.removeItem('k52-reloaded'); return m }).catch((e) => {
+    if (!sessionStorage.getItem('k52-reloaded')) { sessionStorage.setItem('k52-reloaded', '1'); location.reload(); return new Promise<never>(() => {}) }
+    throw e
+  }))
+}
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
 import { Loader } from './components/ui'

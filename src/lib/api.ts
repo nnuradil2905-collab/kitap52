@@ -125,6 +125,30 @@ export const admin = {
   async backup(): Promise<string> { if (!sb) return L.exportAll(); return JSON.stringify(await adminFn({ action: 'backup' }), null, 1) },
 }
 
+// ───────── Оқушының өзі тіркелуі (Edge Function: self-register) ─────────
+export type SelfReg = { code: string; full_name: string; class_id: string; login: string; password: string }
+async function selfFn(body: Row) {
+  const { data, error } = await sb!.functions.invoke('self-register', { body })
+  if (data?.error) throw new Error(data.error)
+  if (error) {
+    // Edge Function қатесінің мәтінін оқу
+    try { const j = await (error as any).context?.json?.(); if (j?.error) throw new Error(j.error) } catch (e: any) { if (e?.message) throw e }
+    err(error)
+  }
+  return data
+}
+export const register = {
+  async classes(): Promise<{ id: string; name: string }[]> {
+    if (!sb) return L.selfRegisterClasses()
+    return (await selfFn({ action: 'classes' })).classes
+  },
+  async submit(r: SelfReg) {
+    if (!sb) { await L.selfRegisterLocal(r); return auth.signIn(r.login, r.password) }
+    await selfFn({ action: 'register', ...r })
+    await auth.signIn(r.login, r.password)
+  },
+}
+
 // ───────── Файлдар ─────────
 export async function uploadFile(bucket: 'covers' | 'ebooks' | 'audio' | 'media', file: File): Promise<string> {
   if (!sb) return L.putFile(file)

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { KeyRound, LogIn } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Owl from '../components/Owl'
 import { Field, Modal } from '../components/ui'
 import { auth, MODE } from '../lib/api'
@@ -42,7 +42,10 @@ export default function Login({ reset }: { reset?: boolean }) {
           <Field label="Құпиясөз"><input className="input" type="password" autoComplete="current-password" required value={pass} onChange={(e) => setPass(e.target.value)} /></Field>
           <button className="btn-primary w-full !py-3" disabled={busy}><LogIn size={18} />Кіру</button>
         </form>
-        <button className="text-sm text-sky2-500 font-semibold mt-4 flex items-center gap-1" onClick={() => setForgot(true)}><KeyRound size={14} />Құпиясөзді ұмыттым</button>
+        <div className="flex flex-wrap justify-between gap-2 mt-4">
+          <button className="text-sm text-sky2-500 font-semibold flex items-center gap-1" onClick={() => setForgot(true)}><KeyRound size={14} />Құпиясөзді ұмыттым</button>
+          <Link to="/register" className="text-sm text-emerald2-600 dark:text-emerald2-400 font-semibold">🎒 Оқушы ретінде тіркелу →</Link>
+        </div>
         {MODE === 'local' && (
           <div className="mt-5 rounded-2xl bg-gold-400/15 p-3 text-xs leading-relaxed">
             <b>Жергілікті (демо) режим.</b> Бастапқы әкімші: <code>admin</code> / <code>admin52</code> — кіргеннен кейін құпиясөзді міндетті түрде ауыстырыңыз.

@@ -60,7 +60,7 @@ function seed(d: DB) {
   d.settings = [{ key: 'school', value: { name: '№52 Б.Аралбаев атындағы орта мектеп', logo: null, theme: 'default', loan_days: 14 } }, { key: 'tv', value: { slide_seconds: 12 } }]
   for (const t of ['classes', 'profiles', 'auth_users', 'book_copies', 'loans', 'reservations', 'shelf', 'readings', 'diary', 'reviews', 'quiz_attempts',
     'xp_events', 'user_awards', 'certificates', 'news', 'events', 'assignments', 'recommendations', 'notifications', 'battle_rooms', 'battle_players',
-    'battle_answers', 'audit_log', 'files']) d[t] = []
+    'battle_answers', 'audit_log', 'files', 'app_secrets']) d[t] = []
   d.news.push({ id: uid(), title: 'KITAP 52 платформасы іске қосылды!', body: 'Мектебіміздің SMART кітапханасы енді онлайн. Жеке кабинетке кіріп, кітап сөреңді жина, Зерекпен сөйлес және білім ағашыңды өсір!', image_url: null, published_at: now() })
   d.__pending_accounts = [{ login: 'admin', password: 'admin52', full_name: 'Жүйе Әкімшісі', role: 'admin' }]
 }
@@ -114,6 +114,31 @@ export async function changeOwnPasswordLocal(oldP: string, newP: string) {
   const u = T('auth_users').find((x) => x.id === me()); if (!u) throw new Error('Жүйеге кіріңіз')
   if (u.pass_hash !== (await hash(oldP))) throw new Error('Ескі құпиясөз қате')
   u.pass_hash = await hash(newP); save()
+}
+// ───────── Оқушының өзі тіркелуі (жергілікті режим) ─────────
+export function registrationState() {
+  const reg = T('settings').find((x) => x.key === 'registration')?.value ?? { enabled: true }
+  let sec = T('app_secrets').find((x) => x.key === 'registration_code')
+  if (!sec) { sec = { key: 'registration_code', value: Math.random().toString(36).slice(2, 8).toUpperCase() }; T('app_secrets').push(sec); save() }
+  return { enabled: !!reg.enabled, code: String(sec.value) }
+}
+export function selfRegisterClasses() {
+  if (!registrationState().enabled) throw new Error('Өзі тіркелу қазір өшірулі. Кітапханашыға хабарласыңыз.')
+  return T('classes').filter((c) => !String(c.academic_year).includes('түлек'))
+    .sort((a, b) => a.grade - b.grade || a.letter.localeCompare(b.letter)).map((c) => ({ id: c.id, name: `${c.grade} «${c.letter}»` }))
+}
+export async function selfRegisterLocal(r: { code: string; full_name: string; class_id: string; login: string; password: string }) {
+  const st = registrationState()
+  if (!st.enabled) throw new Error('Өзі тіркелу қазір өшірулі. Кітапханашыға хабарласыңыз.')
+  if (r.code.trim().toUpperCase() !== st.code.toUpperCase()) throw new Error('Тіркеу коды қате. Кодты сынып жетекшіңнен немесе кітапханашыдан сұра.')
+  const login = r.login.trim().toLowerCase()
+  if (!/^[a-z0-9._-]{3,32}$/.test(login)) throw new Error('Логин 3–32 таңба: тек латын әріптері, сандар, . _ -')
+  if (r.password.length < 6) throw new Error('Құпиясөз кемінде 6 таңба болсын')
+  const name = r.full_name.trim().replace(/\s+/g, ' ')
+  if (name.split(' ').length < 2) throw new Error('Тегің мен атыңды толық жаз (мысалы: Сейітова Аружан)')
+  const c = T('classes').find((x) => x.id === r.class_id); if (!c) throw new Error('Сыныпты тізімнен таңда')
+  const id = await createUserLocal({ login, password: r.password, full_name: name, role: 'student', grade: c.grade, letter: c.letter })
+  T('audit_log').push({ id: uid(), user_id: id, action: 'self_register', details: { login }, created_at: now() }); save()
 }
 export function academicYear() { const d = new Date(); const y = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return `${y}-${y + 1}` }
 

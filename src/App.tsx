@@ -19,6 +19,7 @@ const Audio = lazy(() => import('./pages/Audio'))
 const Rating = lazy(() => import('./pages/Rating'))
 const NewsPage = lazy(() => import('./pages/News'))
 const Login = lazy(() => import('./pages/Login'))
+const Register = lazy(() => import('./pages/Register'))
 const Cabinet = lazy(() => import('./pages/Cabinet'))
 const TV = lazy(() => import('./pages/TV'))
 const QuizPage = lazy(() => import('./pages/QuizPage'))
@@ -46,6 +47,7 @@ function Shell() {
         <Route path="/news" element={<NewsPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/reset" element={<Login reset />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/cabinet/*" element={<Cabinet />} />
         <Route path="/quiz/:id" element={<QuizPage />} />
         <Route path="/qr-print" element={<QrPrint />} />

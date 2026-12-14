@@ -1,5 +1,5 @@
 import { Database, Download, RefreshCw, Trash2, Upload } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Empty, Field, Stat, Tabs } from '../components/ui'
 import { admin, db, local, MODE, rpc, uploadFile } from '../lib/api'
@@ -75,12 +75,50 @@ function Dashboard() {
   )
 }
 
+function RegistrationSettings() {
+  const [st, reload] = useLoad(async () => {
+    const [s] = await db.list<{ key: string; value: any }>('settings', { eq: { key: 'registration' } })
+    if (MODE === 'local') local.registrationState()
+    const [c] = await db.list<{ key: string; value: string }>('app_secrets', { eq: { key: 'registration_code' } })
+    return { enabled: s ? !!s.value?.enabled : MODE === 'local', code: c?.value ?? '' }
+  }, [])
+  const [code, setCode] = useState('')
+  useEffect(() => { if (st) setCode(st.code) }, [st])
+  const { busy, run } = useAction()
+  const link = location.origin + location.pathname + '#/register'
+  const save = (enabled: boolean, c = code) => run(async () => {
+    if (c.trim().length < 4) throw new Error('Код кемінде 4 таңба болсын')
+    await db.upsert('settings', { key: 'registration', value: { enabled }, updated_at: new Date().toISOString() }, ['key'])
+    await db.upsert('app_secrets', { key: 'registration_code', value: c.trim().toUpperCase(), updated_at: new Date().toISOString() }, ['key'])
+    reload()
+  }, 'Тіркеу баптауы сақталды')
+  if (!st) return null
+  return (
+    <div className={`card ${st.enabled ? 'bg-emerald2-400/10' : ''}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h3 className="font-bold text-lg">🎒 Оқушылардың өзі тіркелуі: {st.enabled ? <span className="text-emerald2-600">қосулы</span> : <span className="text-rose-500">өшірулі</span>}</h3>
+        <button className={st.enabled ? 'btn-ghost' : 'btn-emerald'} disabled={busy} onClick={() => save(!st.enabled, st.code || code)}>{st.enabled ? 'Өшіру' : 'Қосу'}</button>
+      </div>
+      <div className="grid md:grid-cols-[1fr_auto] gap-3 items-end">
+        <Field label="Мектептің тіркеу коды (оқушыларға сынып жетекшісі арқылы беріледі)">
+          <div className="flex gap-2"><input className="input font-mono uppercase tracking-widest" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={16} />
+            <button className="btn-ghost text-xs" onClick={() => setCode(Math.random().toString(36).slice(2, 8).toUpperCase())}>Жаңа код</button>
+            <button className="btn-primary" disabled={busy || code === st.code} onClick={() => save(st.enabled)}>Сақтау</button></div>
+        </Field>
+        <button className="btn-ghost mb-3" onClick={() => { navigator.clipboard?.writeText(link); }}>Тіркелу сілтемесін көшіру</button>
+      </div>
+      <p className="text-xs text-slate-500">Сілтеме: <span className="font-mono">{link}</span>. Код бөгде адамдарға тараса, «Жаңа код» жасап сақтаңыз — ескі код бірден жарамсыз болады. Оқушы тек осы тізімдегі сыныптарды таңдай алады, сондықтан алдымен «Сыныптар» бөлімін толтырыңыз. Өзі тіркелген оқушының аты ата-ана келісімі белгіленгенше жария көрсетілмейді.</p>
+    </div>
+  )
+}
+
 function Users() {
   const [users, reload] = useLoad(() => db.list<Profile>('profiles', { order: ['full_name', true] }), [])
   const { run } = useAction()
   const { profile } = useApp()
   return (
     <div className="space-y-5">
+      <RegistrationSettings />
       <RegisterUsers roles={['student', 'teacher', 'librarian', 'admin']} onDone={reload} />
       <UsersTable users={users ?? []} canRole onChange={reload} extra={(u) => u.id !== profile?.id && <button className="btn-ghost !px-2 !py-1 text-xs text-rose-500" onClick={() => confirm(`${u.full_name} — толық жою? Бұл әрекетті қайтару мүмкін емес.`) && run(async () => { await admin.deleteUser(u.id); reload() }, 'Жойылды')}><Trash2 size={12} /></button>} />
     </div>

@@ -156,6 +156,7 @@ export function UsersTable({ users, canRole, onChange, extra }: { users: Profile
             <td className="whitespace-nowrap space-x-1">
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => setCard(u)}>Формуляр</button>
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => { setReset(u); setPw(Math.random().toString(36).slice(2, 9)) }}>Құпиясөз</button>
+              {u.role === 'student' && <button className={`btn-ghost !px-2 !py-1 text-xs ${u.public_consent ? '!text-emerald2-600' : ''}`} title="Ата-ана келісімі: аты рейтинг пен TV-де көрсетіле ме" onClick={() => run(async () => { await db.update('profiles', { id: u.id }, { public_consent: !u.public_consent }); onChange() }, u.public_consent ? 'Келісім алынып тасталды' : 'Келісім белгіленді')}>{u.public_consent ? '✓ Келісім' : 'Келісім жоқ'}</button>}
               {u.id !== profile?.id && <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => run(async () => { await db.update('profiles', { id: u.id }, { active: !u.active }); onChange() }, u.active ? 'Бұғатталды' : 'Белсендірілді')}>{u.active ? 'Бұғаттау' : 'Ашу'}</button>}
               {extra?.(u)}
             </td>

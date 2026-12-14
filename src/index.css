@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply font-sans antialiased text-slate-800 dark:text-slate-100;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(76,201,240,.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(46,230,166,.14), transparent 60%),
+    #f4f8ff;
+}
+.dark body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(76,201,240,.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(46,230,166,.10), transparent 60%),
+    #050f26;
+}
+
+/* Ұлттық ою-өрнек фоны (нәзік) */
+.ornament-bg:not(.absolute):not(.fixed) { position: relative; }
+.ornament-bg::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e0a91b' stroke-opacity='.12' stroke-width='2'%3E%3Cpath d='M40 20c-8 0-14-6-14-12M40 20c8 0 14-6 14-12M40 60c-8 0-14 6-14 12M40 60c8 0 14 6 14 12M20 40c0-8-6-14-12-14M20 40c0 8-6 14-12 14M60 40c0-8 6-14 12-14M60 40c0 8 6 14 12 14'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+.ornament-bg > * { position: relative; z-index: 1; }
+.ornament-bg > .absolute { position: absolute; }
+.ornament-bg > .fixed { position: fixed; }
+
+@layer components {
+  .glass {
+    @apply bg-white/60 dark:bg-white/[.06] backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-[0_8px_40px_rgba(11,31,77,.10)];
+  }
+  .card { @apply glass rounded-3xl p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-semibold transition active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-gradient-to-r from-navy-700 to-sky2-500 text-white shadow-glow hover:brightness-110; }
+  .btn-gold { @apply btn bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 shadow-gold hover:brightness-105; }
+  .btn-emerald { @apply btn bg-gradient-to-r from-emerald2-500 to-emerald2-400 text-white hover:brightness-110; }
+  .btn-ghost { @apply btn bg-white/50 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-slate-200/70 dark:border-white/10; }
+  .btn-danger { @apply btn bg-rose-500 text-white hover:bg-rose-600; }
+  .input { @apply w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-navy-900/60 px-4 py-2.5 outline-none focus:ring-2 focus:ring-sky2-400; }
+  .label { @apply text-sm font-semibold text-slate-600 dark:text-slate-300 mb-1 block; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-sky2-400/15 text-navy-700 dark:text-sky2-400; }
+  .h1 { @apply font-display text-3xl md:text-5xl font-extrabold tracking-tight; }
+  .h2 { @apply font-display text-2xl md:text-3xl font-bold; }
+  .gradient-text { @apply bg-gradient-to-r from-sky2-400 via-emerald2-400 to-gold-400 bg-clip-text text-transparent; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply text-left font-semibold text-slate-500 dark:text-slate-400 py-2 px-2 border-b border-slate-200 dark:border-white/10; }
+  .table td { @apply py-2 px-2 border-b border-slate-100 dark:border-white/5 align-middle; }
+}
+
+/* 3D кітап */
+.book3d { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.book3d:hover { transform: rotateY(-22deg) translateZ(8px); }
+.book3d .spine { position:absolute; top:0; left:0; width:18px; height:100%; transform: rotateY(90deg) translateZ(-9px) translateX(-9px); transform-origin:left; }
+
+/* Әлсіз құрылғылар мен «аз қозғалыс» баптауы */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* Әкімші таңдайтын түс тақырыптары */
+[data-theme='emerald'] .btn-primary { background-image: linear-gradient(to right, #059669, #22b4e6); }
+[data-theme='emerald'] body, html[data-theme='emerald'] body { background-color: #f0fdf8; }
+[data-theme='sky'] .btn-primary { background-image: linear-gradient(to right, #22b4e6, #6366f1); }
+[data-theme='sunset'] .btn-primary { background-image: linear-gradient(to right, #f59e0b, #f43f5e); }
+html.dark[data-theme='emerald'] body { background-color: #03140f; }

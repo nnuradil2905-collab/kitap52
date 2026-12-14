@@ -32,10 +32,9 @@ Deno.serve(async (req) => {
     const key = Deno.env.get('ANTHROPIC_API_KEY')
     if (!key) return Response.json({ error: 'ANTHROPIC_API_KEY орнатылмаған' }, { status: 500, headers: cors })
 
-    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
-    })
-    const { data: { user } } = await supabase.auth.getUser()
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const jwt = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '')
+    const { data: { user } } = await supabase.auth.getUser(jwt)
     if (!user) return Response.json({ error: 'Жүйеге кіріңіз' }, { status: 401, headers: cors })
 
     const { messages, age = 12, mode = 'chat', character } = await req.json()

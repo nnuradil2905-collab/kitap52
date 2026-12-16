@@ -38,7 +38,9 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-.top{background:var(--hd);color:#fff;position:relative;z-index:5;border-bottom:4px solid var(--gold)}
+.top{background:linear-gradient(90deg,#0f2f73f0 0%,#1747a6c4 42%,#1747a666 100%),url(mektep.webp) center 38%/cover,var(--hd);color:#fff;position:relative;z-index:5;border-bottom:4px solid var(--gold);text-shadow:0 1px 3px #0008}
+.top .btn,.top input{text-shadow:none}@media(max-width:700px){.top{background:linear-gradient(180deg,#0f2f73e6,#1747a6cc),url(mektep-sm.webp) center 38%/cover,var(--hd)}}
+.hd{padding-block:26px 22px!important}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-block:18px 14px}
 .brand{display:flex;gap:14px;align-items:center;flex:1 1 380px}.brand svg{flex:none}
 .brand h1{font-size:clamp(19px,2.3vw,25px);font-weight:800;margin:0}.brand p{margin:2px 0 0;opacity:.85;font-size:14px}
@@ -166,7 +168,7 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}dialog.wide{max-width:min(900px,96vw)}dialog::backdrop{background:#0a1020aa}
 .form{display:grid;gap:12px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1a2e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw}
-#gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
+#gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:linear-gradient(#0f2f73cc,#1747a6b3),url(mektep.webp) center/cover,var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
 footer{border-top:1px solid var(--line);background:var(--bg);padding:18px 0 30px;font-size:13px;color:var(--mut)}
 </style>
 <div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>

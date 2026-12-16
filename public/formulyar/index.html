@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<title>№52 мектеп кітапханасы — электронды формуляр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#0f1a2e,#e7edf8);--mut:light-dark(#5a677e,#97a5bf);--line:light-dark(#dde4ef,#24324e);--soft:light-dark(#f1f5fd,#131e33);--blue:light-dark(#1747a6,#7aa2ff);--hd:light-dark(#1747a6,#0f2a63);--r:light-dark(#c62f22,#ff7f70);--a:light-dark(#9a6200,#f2b544);--g:light-dark(#17803f,#62d394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .6em}h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}h3{font-size:19px}h4{font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}.mut{color:var(--mut)}.red{color:var(--r)}
+input,select,button{font:inherit;font-size:16px}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--blue);color:light-dark(#fff,#0c1424);font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--soft);color:var(--blue)}
+.lnk{border:0;background:none;color:var(--blue);cursor:pointer;padding:8px 6px;min-height:36px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.end{justify-content:flex-end;margin-top:16px}.row>input,.row>select{flex:1 1 180px;width:auto}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--hd);color:#fff;position:relative;z-index:5}
+.hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-block:18px 14px}
+.brand{display:flex;gap:14px;align-items:center;flex:1 1 380px}.brand svg{flex:none}
+.brand h1{font-size:clamp(19px,2.3vw,25px);font-weight:800;margin:0}.brand p{margin:2px 0 0;opacity:.85;font-size:14px}
+.sbox{position:relative;flex:1 1 320px}.sbox input{background:#fff;color:#0f1a2e;border:0}
+#sres{position:absolute;top:50px;left:0;right:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;max-height:70vh;overflow:auto;padding:8px}
+#sres h5{margin:8px 8px 4px;font-size:13px;color:var(--mut);font-weight:600}
+#sres button{display:block;width:100%;text-align:start;border:0;background:none;color:inherit;padding:10px;border-radius:8px;cursor:pointer}#sres button:hover{background:var(--soft)}
+#sres span{display:block;font-size:14px;color:var(--mut)}em.g{color:var(--g);font-style:normal;font-weight:600}em.r{color:var(--r);font-style:normal;font-weight:600}
+.w{background:#ffffff26;color:#fff}
+nav{display:flex;gap:4px;padding-bottom:0}nav a{color:#fff;opacity:.8;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;flex:none}nav a.on{opacity:1;border-color:#fff}
+</style>
+<header class="top">
+  <div class="wrap hd">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#1747a6"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#4f7fe0"/><text x="24" y="44" font-size="7" font-weight="800" text-anchor="middle" fill="#1747a6" font-family="Inter,sans-serif">№52</text></svg>
+      <div><h1>№52 Б.Аралбаев атындағы орта мектеп кітапханасы</h1><p>Электронды формуляр · <span id="st">Жүктелуде…</span></p></div>
+    </div>
+    <div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="Іздеу: оқушы, сынып, кітап, автор, инв. нөмір"><div id="sres" hidden></div></div>
+    <button id="setB" class="btn w">Баптаулар</button>
+  </div>
+  <nav class="wrap scroll">
+    <a href="#dashboard">Басты бет</a><a href="#issue">Беру / қайтару</a><a href="#readers">Оқырмандар</a><a href="#books">Кітап қоры</a><a href="#textbooks">Оқулықтар</a><a href="#qr">QR-кодтар</a><a href="#reports">Есептер</a>
+  </nav>
+</header>
+
+<style>
+main{padding-block:24px 48px}.view>h2{margin-top:4px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;background:var(--bg)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.g2>.panel{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--soft);border-radius:14px;padding:16px}.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--blue)}.kpi span{font-weight:600}.kpi small{display:block;color:var(--mut)}
+.kpi.r{background:var(--r);color:#fff}.kpi.r b{color:#fff}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:220px;align-items:end;padding-top:20px}
+.mb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px}.mb div{background:var(--blue);opacity:.55;border-radius:6px 6px 0 0;min-height:2px}.mb.cur div{opacity:1}.mb i{font-style:normal;font-weight:600}.mb span{color:var(--mut);padding-top:4px}
+.bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 34px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.bar:last-child{border:0}
+.bar div{background:var(--soft);border-radius:6px;height:12px}.bar i{display:block;height:100%;background:var(--blue);border-radius:6px}.bar b{text-align:end}
+.og h4{margin:14px 0 6px}.og small{background:var(--r);color:#fff;border-radius:20px;padding:1px 8px;font-size:12px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.note{background:light-dark(#fff6dc,#2d2410);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+</style>
+<main class="wrap">
+
+<section id="v-dashboard" class="view">
+  <p id="demo" class="note" hidden>Қазір мысал деректер көрсетіліп тұр. Өз деректеріңізді енгізер алдында «Баптаулар» → «Мысал деректерді өшіру» батырмасын басыңыз.</p>
+  <div id="kpi" class="kpis"></div>
+  <div class="g2">
+    <div class="panel"><h3 id="mTitle">Айлар бойынша берілген кітаптар</h3><div id="mChart" class="months"></div></div>
+    <div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Мерзімі өткен кітаптар</h3><button id="overPdf" class="btn ghost">PDF жүктеу</button></div><div id="over"></div></div>
+    <div class="panel"><h3 id="topRT">Айдың үздік 10 оқырманы</h3><div id="topR"></div></div>
+    <div class="panel"><h3>Ең белсенді сыныптар</h3><div id="topC"></div></div>
+    <div class="panel"><h3>Ең танымал 10 кітап</h3><div id="topB"></div></div>
+  </div>
+</section>
+
+<style>
+.card{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);min-height:68px}.card b{display:block;font-size:18px}.card span{display:block;font-size:14px;color:var(--mut)}
+.msg{font-weight:600}.msg.g{color:var(--g)}.msg.r{color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr[data-r],tbody tr[data-b]{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}.chip.g{background:light-dark(#e3f5ea,#173a26);color:var(--g)}.chip.a{background:light-dark(#fdf1d6,#3a2d10);color:var(--a)}.chip.r{background:light-dark(#fde5e2,#43201c);color:var(--r)}
+.act{white-space:nowrap;text-align:end}
+label.file{position:relative;overflow:hidden}label.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dates{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.dates label{font-size:14px;color:var(--mut);flex:1 1 160px}
+</style>
+<section id="v-issue" class="view" hidden>
+  <h2>Кітап беру және қайтару</h2>
+  <div class="g2">
+    <div class="panel"><h3>1. Оқырман</h3><div class="row"><input id="iR" list="dlR" autocomplete="off" placeholder="Формуляр нөмірі, аты-жөні немесе QR"><label class="btn ghost file">Фотодан QR<input type="file" accept="image/*" capture="environment" data-scan="iR"></label></div><div id="iRc" class="card"></div></div>
+    <div class="panel"><h3>2. Кітап</h3><div class="row"><input id="iB" list="dlB" autocomplete="off" placeholder="Инв. нөмірі, атауы немесе QR"><label class="btn ghost file">Фотодан QR<input type="file" accept="image/*" capture="environment" data-scan="iB"></label></div><div id="iBc" class="card"></div></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="dates"><label>Берілген күні<input type="date" id="iOut"></label><label>Қайтару мерзімі<input type="date" id="iDue"></label><button id="iGo" class="btn">Беру</button><button id="iClr" class="btn ghost">Тазалау</button></div><p id="iMsg" class="msg"></p></div>
+  <div class="panel"><h3>Кітапты қайтару</h3><div class="row"><input id="rB" list="dlB" autocomplete="off" placeholder="Кітаптың инв. нөмірі немесе QR"><label class="btn ghost file">Фотодан QR<input type="file" accept="image/*" capture="environment" data-scan="rB"></label><button id="rGo" class="btn">Қайтарылды</button></div><div id="rMsg" class="msg" style="margin-top:10px"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Қазір оқылып жатқан кітаптар</h3><input id="aF" style="max-width:320px" placeholder="Сүзу: аты, сынып, кітап"></div><div class="scroll"><table class="stack"><thead><tr><th>Оқырман</th><th>Сынып</th><th>Кітап</th><th>Берілді</th><th>Мерзімі</th><th>Мәртебе</th><th></th></tr></thead><tbody id="aList"></tbody></table></div></div>
+  <datalist id="dlR"></datalist><datalist id="dlB"></datalist>
+</section>
+
+<section id="v-readers" class="view" hidden>
+  <h2>Оқырмандар</h2>
+  <div class="panel">
+    <div class="row"><input id="rq" placeholder="Аты-жөні немесе формуляр нөмірі"><select id="rc"></select><select id="rk"><option value="">Барлық санат</option><option>оқушы</option><option>мұғалім</option><option>қызметкер</option></select></div>
+    <div class="row" style="margin-top:10px"><button id="rAdd" class="btn">Оқырман қосу</button><label class="btn ghost file">Excel/CSV жүктеу<input type="file" id="rImp" accept=".xlsx,.xls,.csv"></label><button id="rTpl" class="lnk">Үлгі файл</button><span id="rCount" class="mut"></span></div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>№ формуляр</th><th>Аты-жөні</th><th>Сынып / санат</th><th>Телефон</th><th>Қолында</th><th>Оқыған</th><th></th></tr></thead><tbody id="rT"></tbody></table></div>
+</section>
+
+<section id="v-books" class="view" hidden>
+  <h2>Кітап қоры</h2>
+  <div class="panel">
+    <div class="row"><input id="bq" placeholder="Атауы, авторы немесе инв. нөмірі"><select id="bs"><option value="">Барлық бөлім</option><option>көркем әдебиет</option><option>оқулық</option><option>анықтамалық</option><option>ғылыми-танымдық</option></select><select id="bl"><option value="">Барлық тіл</option><option>қазақ</option><option>орыс</option><option>ағылшын</option></select></div>
+    <div class="row" style="margin-top:10px"><button id="bAdd" class="btn">Кітап қосу</button><label class="btn ghost file">Excel/CSV жүктеу<input type="file" id="bImp" accept=".xlsx,.xls,.csv"></label><button id="bTpl" class="lnk">Үлгі файл</button><span id="bCount" class="mut"></span></div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Инв. №</th><th>Атауы</th><th>Авторы</th><th>Жылы</th><th>Тілі</th><th>Бөлімі</th><th>Бағасы</th><th>Барлығы</th><th>Сомасы</th><th>Қолда бар</th><th></th></tr></thead><tbody id="bT"></tbody></table></div>
+</section>
+
+<section id="v-textbooks" class="view" hidden>
+  <h2>Оқулықтар</h2>
+  <div class="panel"><h3>Сыныпқа жаппай беру</h3>
+    <div class="dates"><label>Сынып<select id="tC"></select></label><label>Оқулық<select id="tB"></select></label><label>Қайтару мерзімі<input type="date" id="tDue"></label><button id="tGo" class="btn">Бүкіл сыныпқа беру</button></div><p id="tMsg" class="msg"></p></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Сынып бойынша қадағалау</h3><select id="tC2" style="max-width:240px"></select></div><div id="tList"></div></div>
+  <div class="panel"><h3>Оқулықты қайтармағандар (мерзімі өткен)</h3><div id="tOver"></div></div>
+</section>
+
+<style>
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.lab{border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px;break-inside:avoid;page-break-inside:avoid}.lab img{width:120px;height:120px;image-rendering:pixelated;display:block;margin:0 auto 6px}.lab b{display:block;font-size:14px;line-height:1.25}.lab small{display:block;color:var(--mut)}
+.paper{color-scheme:light;background:#fff;color:#0f1a2e;padding:18px;width:760px;position:absolute;left:-10000px;top:0;font-size:13px}
+.paper .labels{grid-template-columns:repeat(4,1fr)}.paper .lab{border-color:#bbb}
+.prof{display:flex;gap:18px;justify-content:space-between;align-items:start}.qri{width:110px;height:110px;image-rendering:pixelated;flex:none;background:#fff;border-radius:8px}
+</style>
+<section id="v-qr" class="view" hidden>
+  <h2>QR-кодтар</h2>
+  <div class="panel"><div class="row"><select id="qT"><option value="r">Оқырман билеттері</option><option value="b">Кітап жапсырмалары</option></select><select id="qF"></select><button id="qPdf" class="btn">PDF жүктеу (A4)</button><span id="qCount" class="mut"></span></div>
+  <p class="mut" style="font-size:14px;margin:10px 0 0">Жапсырмаларды басып шығарып, кітапқа және оқырман билетіне желімдеңіз. Кодты USB-сканермен, қолмен немесе телефонмен түсірілген фотодан оқуға болады.</p></div>
+  <div id="qSheet" class="labels"></div>
+</section>
+
+<section id="v-reports" class="view" hidden>
+  <h2>Есептер</h2>
+  <div class="panel"><div class="dates"><label>Бастап<input type="date" id="pA"></label><label>Дейін<input type="date" id="pB"></label><button class="btn ghost" data-per="m">Осы ай</button><button class="btn ghost" data-per="q">Осы тоқсан</button><button class="btn ghost" data-per="y">Оқу жылы</button></div>
+  <div class="row" style="margin-top:12px"><button id="pX" class="btn">Excel жүктеу</button><button id="pP" class="btn">PDF жүктеу</button><button id="bak" class="btn ghost">Барлық деректердің резервтік көшірмесі (Excel)</button></div></div>
+  <div id="rep"></div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}dialog.wide{max-width:min(900px,96vw)}dialog::backdrop{background:#0a1020aa}
+.form{display:grid;gap:12px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1a2e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw}
+#gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mut)}
+</style>
+<div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>
+<dialog id="dlg"><div id="dlgB"></div></dialog>
+<div id="toast" hidden></div>
+<footer class="wrap">Деректер Cloudflare-де сақталады. Құпиясөзді ешкімге бермеңіз. Оқушылардың ЖСН сияқты артық дербес деректерін енгізбеңіз. · <a href="../" style="color:inherit">KITAP 52 басты беті</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=(n,k=2)=>String(n).padStart(k,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const fmt=s=>s?s.split('-').reverse().join('.'):'—';
+const dnum=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5};
+const MON=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
+const XL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',H2P='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',JQR='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+const COLS=['readers','books','loans'];
+const S={readers:new Map(),books:new Map(),loans:new Map(),settings:{days:14,tbDue:''}};
+let cur='dashboard',D={},selR=null,selB=null;
+
+/* ---------- helpers ---------- */
+const libs={};
+function lib(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error('lib'))};document.head.appendChild(s)}))}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+function msg(sel,m,k){const e=$(sel);e.textContent=m;e.className='msg '+(k||'')}
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const qrc=new Map();
+function qrURL(t){if(qrc.has(t))return qrc.get(t);let u='';try{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)));q.make();u=q.createDataURL(4,2)}catch(e){}qrc.set(t,u);return u}
+const money=n=>(+n||0)?(+n).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₸':'—';const sum=b=>(+b.price||0)*(+b.total||1);
+const cls=r=>r?(r.cat==='оқушы'?`${r.grade} «${r.letter}»`:r.cat):'—';
+const clsKey=r=>r.cat==='оқушы'?[+r.grade||0,r.letter||'']:[99,r.cat];
+function classes(){const m=new Map();for(const r of S.readers.values())if(r.cat==='оқушы')m.set(cls(r),clsKey(r));return [...m].sort((a,b)=>a[1][0]-b[1][0]||a[1][1].localeCompare(b[1][1],'kk')).map(x=>x[0])}
+function setOpts(sel,arr,first){const e=$(sel),v=e.value;e.innerHTML=(first!=null?`<option value="">${esc(first)}</option>`:'')+arr.map(a=>Array.isArray(a)?`<option value="${esc(a[0])}">${esc(a[1])}</option>`:`<option>${esc(a)}</option>`).join('');if([...e.options].some(o=>o.value===v))e.value=v}
+const late=s=>dnum(D.t)-dnum(s);
+const chip=l=>l.ret?'<span class="chip g">Қайтарылды</span>':l.due<D.t?`<span class="chip r">Мерзімі өтті · ${late(l.due)} күн</span>`:'<span class="chip a">Оқуда</span>';
+
+/* ---------- storage ---------- */
+const API=new URL('../api/formulyar/',location.href).href;
+async function api(p,opt={}){let r;try{r=await fetch(API+p,{credentials:'same-origin',...opt,headers:{'content-type':'application/json','x-f52':'1'}})}catch(e){throw new Error('Интернет байланысы жоқ')}
+ const j=await r.json().catch(()=>null);if(!j)throw new Error('server');if(r.status===401&&p!=='login'){showLogin();throw new Error('auth')}if(r.status===503&&j.error==='setup'){showSetup(j.missing);throw new Error('setup')}if(!r.ok)throw new Error(j.error||r.status);return j}
+const pend=new Map();let Q=[],QR=[],qt=null;
+function enqueue(op){const k=op.col+'/'+op.id;pend.set(k,(pend.get(k)||0)+1);return new Promise(res=>{Q.push(op);QR.push(res);if(!qt)qt=setTimeout(flush,60)})}
+async function flush(){qt=null;const ops=Q.splice(0),rs=QR.splice(0);let ok=true;for(let i=0;i<ops.length;i+=100){try{await api('write',{method:'POST',body:JSON.stringify({ops:ops.slice(i,i+100)})})}catch(e){ok=false;if(e.message!=='auth')toast('Сақталмады: '+e.message)}}
+ for(const o of ops){const k=o.col+'/'+o.id,n=(pend.get(k)||1)-1;if(n)pend.set(k,n);else pend.delete(k)}rs.forEach(r=>r(ok))}
+function put(col,id,obj){S[col].set(id,obj);sched();return enqueue({op:'put',col,id,data:obj})}
+function del(col,id){S[col].delete(id);sched();return enqueue({op:'del',col,id})}
+function putSettings(){sched();return enqueue({op:'put',col:'settings',id:'main',data:S.settings})}
+
+/* ---------- derived ---------- */
+function derive(){const t=ymd(new Date()),act=new Map(),rAct=new Map(),rAll=new Map(),rOver=new Map(),over=[];
+ for(const[id,l]of S.loans){if(!l.ret){act.set(l.book,(act.get(l.book)||0)+1);rAct.set(l.reader,(rAct.get(l.reader)||0)+1);if(l.due<t){over.push(id);rOver.set(l.reader,(rOver.get(l.reader)||0)+1)}}if(!l.tb)rAll.set(l.reader,(rAll.get(l.reader)||0)+1)}
+ D={t,act,rAct,rAll,rOver,over}}
+const avail=id=>{const b=S.books.get(id);return b?(+b.total||1)-(D.act.get(id)||0):0};
+const holders=id=>[...S.loans.values()].filter(l=>l.book===id&&!l.ret).map(l=>S.readers.get(l.reader)?.name||'—');
+function schoolYear(){const[y,m]=D.t.split('-').map(Number);const s=m>=9?y:y-1;return[s+'-09-01',(s+1)+'-08-31',s]}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function openDlg(h,wide){$('#dlgB').innerHTML=h;dlg.classList.toggle('wide',!!wide);if(!dlg.open)dlg.showModal()}
+function closeDlg(){if(dlg.open)dlg.close()}
+function ask(m,ok='Иә'){return new Promise(res=>{openDlg(`<p style="font-size:17px">${esc(m)}</p><div class="row end"><button class="btn ghost" data-a="0">Бас тарту</button><button class="btn" data-a="1">${esc(ok)}</button></div>`);dlg.addEventListener('close',()=>res(false),{once:true});$$('#dlgB [data-a]').forEach(b=>b.onclick=()=>{res(b.dataset.a==='1');closeDlg()})})}
+function form(title,fields,v={}){return new Promise(res=>{
+ openDlg(`<h3>${esc(title)}</h3><form id="f" class="form">${fields.map(f=>`<label>${esc(f.l)}${f.o?`<select name="${f.k}">${f.o.map(o=>`<option${o==(v[f.k]??f.d)?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(v[f.k]??f.d??'')}"${f.req?' required':''}${f.t==='number'?' min="0"':''}>`}</label>`).join('')}<div class="row end"><button type="button" class="btn ghost" data-x>Бас тарту</button><button class="btn">Сақтау</button></div></form>`);
+ const fm=$('#f');dlg.addEventListener('close',()=>res(null),{once:true});
+ fm.onsubmit=e=>{e.preventDefault();res(Object.fromEntries([...new FormData(fm)].map(([k,x])=>[k,String(x).trim()])));closeDlg()};
+ fm.querySelector('[data-x]').onclick=()=>{res(null);closeDlg()}})}
+
+/* ---------- loans table ---------- */
+function loanRows(list,show){return list.length?`<div class="scroll"><table class="stack"><thead><tr><th>${show==='book'?'Кітап':'Оқырман'}</th><th>Берілді</th><th>Мерзімі</th><th>Қайтарылды</th><th>Мәртебе</th><th></th></tr></thead><tbody>${list.map(([id,l])=>{const b=S.books.get(l.book),r=S.readers.get(l.reader);return `<tr><td>${show==='book'?`<b>${esc(b?.title||'—')}</b>${l.tb?' <span class="mut">(оқулық)</span>':''}`:`<b>${esc(r?.name||'—')}</b> <span class="mut">${esc(cls(r))}</span>`}</td><td>${fmt(l.out)}</td><td>${fmt(l.due)}</td><td>${fmt(l.ret)}</td><td>${chip(l)}</td><td class="act">${l.ret?'':`<button class="lnk" data-ret="${esc(id)}">Қайтару</button><button class="lnk" data-ext="${esc(id)}">+7 күн</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Жоқ.</p>'}
+
+function profile(id){const r=S.readers.get(id);if(!r)return;const ls=[...S.loans].filter(([,l])=>l.reader===id).sort((a,b)=>b[1].out.localeCompare(a[1].out));const curL=ls.filter(([,l])=>!l.ret);
+ openDlg(`<div class="prof"><div><h3 style="font-size:24px">${esc(r.name)}</h3><p class="mut" style="margin:0">Формуляр № ${esc(r.no)} · ${esc(cls(r))}${r.phone?' · '+esc(r.phone):''}</p><p>Тіркелген: ${fmt(r.reg)} · Барлығы оқыған: <b>${ls.filter(([,l])=>!l.tb).length}</b> кітап${D.rOver.get(id)?` · <b class="red">Мерзімі өткен: ${D.rOver.get(id)}</b>`:''}</p></div><img class="qri" src="${qrURL('R:'+r.no)}" alt="QR-код"></div>
+ <h4>Қазір қолында (${curL.length})</h4>${loanRows(curL,'book')}<h4 style="margin-top:18px">Оқу тарихы</h4>${loanRows(ls.filter(([,l])=>l.ret),'book')}
+ <div class="row end"><button class="btn ghost" data-edit-r="${esc(id)}">Өңдеу</button><button class="btn" data-close>Жабу</button></div>`,true)}
+
+function bookInfo(id){const b=S.books.get(id);if(!b)return;const ls=[...S.loans].filter(([,l])=>l.book===id).sort((a,c)=>c[1].out.localeCompare(a[1].out));const a=avail(id);
+ openDlg(`<div class="prof"><div><h3 style="font-size:24px">${esc(b.title)}</h3><p class="mut" style="margin:0">${esc(b.author)}${b.year?', '+esc(b.year):''} · инв. ${esc(b.inv)} · ${esc(b.lang)} · ${esc(b.section)}</p><p>${a>0?`<em class="g">Сөреде: ${a} дана</em>`:'<em class="r">Сөреде жоқ</em>'} · барлығы ${esc(b.total||1)} дана · бағасы ${money(b.price)} · сомасы ${money(sum(b))} · ${ls.filter(([,l])=>!l.tb).length} рет берілген</p></div><img class="qri" src="${qrURL('B:'+b.inv)}" alt="QR-код"></div>
+ <h4>Кімнің қолында</h4>${loanRows(ls.filter(([,l])=>!l.ret),'reader')}<h4 style="margin-top:18px">Беру тарихы</h4>${loanRows(ls.filter(([,l])=>l.ret).slice(0,50),'reader')}
+ <div class="row end"><button class="btn ghost" data-edit-b="${esc(id)}">Өңдеу</button><button class="btn" data-close>Жабу</button></div>`,true)}
+
+/* ---------- CRUD ---------- */
+function nextNo(){let m=0;for(const r of S.readers.values()){const n=parseInt(String(r.no).split('-')[1]);if(n>m)m=n}return '52-'+pad(m+1,4)}
+function nextInv(){let m=1000;for(const b of S.books.values()){const n=parseInt(b.inv);if(n>m)m=n}return String(m+1)}
+const RF=[{k:'name',l:'Аты-жөні',req:1},{k:'cat',l:'Санаты',o:['оқушы','мұғалім','қызметкер'],d:'оқушы'},{k:'grade',l:'Сыныбы (тек оқушыға, мысалы 7)',t:'number'},{k:'letter',l:'Литері (мысалы Ә)'},{k:'phone',l:'Сынып жетекшісі немесе ата-ананың телефоны',t:'tel'},{k:'reg',l:'Тіркелген күні',t:'date'}];
+async function editReader(id){const r=id?S.readers.get(id):{reg:D.t};const v=await form(id?'Оқырманды өңдеу':'Жаңа оқырман',RF,r);if(!v)return;
+ const o={...(id?r:{no:nextNo()}),...v,grade:v.cat==='оқушы'?v.grade:'',letter:v.cat==='оқушы'?v.letter.toUpperCase():''};delete o.demo;if(id&&r.demo)o.demo=true;
+ await put('readers',id||nid('R'),o);toast(id?'Сақталды':'Қосылды: формуляр № '+o.no)}
+const BF=[{k:'inv',l:'Инвентарлық нөмір',req:1},{k:'title',l:'Атауы',req:1},{k:'author',l:'Авторы'},{k:'year',l:'Басылым жылы',t:'number'},{k:'lang',l:'Тілі',o:['қазақ','орыс','ағылшын'],d:'қазақ'},{k:'section',l:'Бөлімі',o:['көркем әдебиет','оқулық','анықтамалық','ғылыми-танымдық'],d:'көркем әдебиет'},{k:'total',l:'Даналар саны',t:'number',d:1},{k:'price',l:'Бір дананың бағасы (₸)',t:'number'}];
+async function editBook(id){const b=id?S.books.get(id):{inv:nextInv()};const v=await form(id?'Кітапты өңдеу':'Жаңа кітап',BF,b);if(!v)return;
+ if([...S.books].some(([k,x])=>k!==id&&x.inv===v.inv))return toast('Бұл инвентарлық нөмір бұрыннан бар');
+ const t=Math.max(1,parseInt(v.total)||1);if(id&&t<(D.act.get(id)||0))return toast('Даналар саны қазір берілгендерден аз бола алмайды');
+ await put('books',id||nid('B'),{...b,...v,total:t,price:parseFloat(String(v.price).replace(',','.'))||0});toast('Сақталды')}
+async function delReader(id){const r=S.readers.get(id);if(D.rAct.get(id))return toast('Алдымен оқырман кітаптарды қайтаруы керек');if(!await ask(`«${r.name}» оқырманын және оның оқу тарихын өшіру керек пе?`,'Өшіру'))return;
+ await Promise.all([...S.loans].filter(([,l])=>l.reader===id).map(([k])=>del('loans',k)));await del('readers',id);toast('Өшірілді')}
+async function delBook(id){const b=S.books.get(id);if(D.act.get(id))return toast('Бұл кітап қазір оқырманның қолында');if(!await ask(`«${b.title}» кітабын қордан өшіру керек пе?`,'Өшіру'))return;
+ await Promise.all([...S.loans].filter(([,l])=>l.book===id).map(([k])=>del('loans',k)));await del('books',id);toast('Өшірілді')}
+async function retLoan(id){const l=S.loans.get(id);if(!l||l.ret)return;await put('loans',id,{...l,ret:D.t});const b=S.books.get(l.book),r=S.readers.get(l.reader);toast(`Қайтарылды: ${b?.title||''} (${r?.name||''})`)}
+async function extLoan(id){const l=S.loans.get(id);if(!l)return;const base=l.due>D.t?l.due:D.t;await put('loans',id,{...l,due:addDays(base,7)});toast('Мерзімі ұзартылды: '+fmt(addDays(base,7)))}
+
+/* ---------- import / export ---------- */
+function save(fn,data){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('Файл жүктелді: '+fn)}
+async function xlsx(fn,sheets){try{await lib(XL)}catch(e){return toast('Excel кітапханасы жүктелмеді')}const wb=XLSX.utils.book_new();for(const[n,rows]of sheets){const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{}]);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.max(10,k.length+2,...rows.slice(0,200).map(r=>String(r[k]??'').length+2))}));XLSX.utils.book_append_sheet(wb,ws,n.slice(0,31))}await save(fn,new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})]))}
+async function pdfFrom(html,fn){try{await lib(H2P)}catch(e){return toast('PDF кітапханасы жүктелмеді')}toast('PDF дайындалуда…');const el=document.createElement('div');el.className='paper';el.innerHTML=html;document.body.appendChild(el);
+ try{const blob=await html2pdf().set({margin:8,html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.lab','tr']}}).from(el).outputPdf('blob');await save(fn,blob)}catch(e){toast('PDF жасау мүмкін болмады')}finally{el.remove()}}
+const pick=(row,...keys)=>{for(const k of Object.keys(row)){const n=k.toLowerCase().replace(/[\s.]/g,'');if(keys.some(x=>n.includes(x)))return String(row[k]??'').trim()}return ''};
+async function readSheet(file){await lib(XL);const wb=XLSX.read(await file.arrayBuffer());return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+async function impReaders(file){let rows;try{rows=await readSheet(file)}catch(e){return toast('Файлды оқу мүмкін болмады')}let n=0;const ps=[];let no=parseInt(nextNo().split('-')[1]);
+ for(const row of rows){const name=pick(row,'аты','name','фио');if(!name)continue;let cat=pick(row,'санат')||'оқушы';const c=pick(row,'сынып','класс');let grade=pick(row,'grade'),letter=pick(row,'литер');const m=c.match(/^(\d+)\s*[«"]?\s*([^\s»"]*)/);if(m){grade=m[1];letter=letter||m[2]}
+  ps.push(put('readers',nid('R'),{no:'52-'+pad(no++,4),name,cat,grade:cat==='оқушы'?grade:'',letter:cat==='оқушы'?letter.toUpperCase():'',phone:pick(row,'телефон','phone'),reg:D.t}));n++}await Promise.all(ps);toast(n+' оқырман қосылды')}
+async function impBooks(file){let rows;try{rows=await readSheet(file)}catch(e){return toast('Файлды оқу мүмкін болмады')}let n=0,sk=0;const ps=[];const have=new Set([...S.books.values()].map(b=>b.inv));let inv=parseInt(nextInv());
+ for(const row of rows){const title=pick(row,'атауы','title','название');if(!title)continue;let iv=pick(row,'инв');if(!iv)iv=String(inv++);if(have.has(iv)){sk++;continue}have.add(iv);
+  ps.push(put('books',nid('B'),{inv:iv,title,author:pick(row,'автор'),year:pick(row,'жыл','year','год'),lang:pick(row,'тіл','язык')||'қазақ',section:pick(row,'бөлім','раздел')||'көркем әдебиет',total:Math.max(1,parseInt(pick(row,'саны','дана','кол'))||1),price:parseFloat(pick(row,'баға','цена','price').replace(/\s/g,'').replace(',','.'))||0}));n++}
+ await Promise.all(ps);toast(n+' кітап қосылды'+(sk?`, ${sk} қайталанған инв. нөмір өткізілді`:''))}
+function loanRow(l){const r=S.readers.get(l.reader),b=S.books.get(l.book);return{'Формуляр №':r?.no||'','Оқырман':r?.name||'','Сынып':cls(r),'Инв. №':b?.inv||'','Кітап':b?.title||'','Авторы':b?.author||'','Берілді':fmt(l.out),'Мерзімі':fmt(l.due),'Қайтарылды':l.ret?fmt(l.ret):'','Түрі':l.tb?'оқулық':'кітап','Мәртебе':l.ret?'қайтарылды':l.due<D.t?'мерзімі өтті':'оқуда'}}
+async function backup(){await xlsx(`Кітапхана резерв ${D.t}.xlsx`,[['Оқырмандар',[...S.readers.values()].sort((a,b)=>a.no.localeCompare(b.no)).map(r=>({'Формуляр №':r.no,'Аты-жөні':r.name,'Санаты':r.cat,'Сынып':r.grade||'','Литер':r.letter||'','Телефон':r.phone||'','Тіркелген':fmt(r.reg)}))],['Кітап қоры',[...S.books.values()].sort((a,b)=>String(a.inv).localeCompare(String(b.inv))).map(b=>({'Инв. нөмір':b.inv,'Атауы':b.title,'Авторы':b.author,'Жылы':b.year,'Тілі':b.lang,'Бөлімі':b.section,'Саны':b.total,'Бағасы':+b.price||0,'Сомасы':sum(b)}))],['Беру журналы',[...S.loans.values()].sort((a,b)=>a.out.localeCompare(b.out)).map(loanRow)]])}
+
+/* ---------- views ---------- */
+function bars(list,unit=''){const mx=Math.max(1,...list.map(x=>x[1]));return list.length?list.map(([n,v,attr])=>`<div class="bar"${attr||''}><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p class="mut">Әзірге дерек жоқ.</p>'}
+function groupOver(){const g=new Map();for(const id of D.over){const l=S.loans.get(id),r=S.readers.get(l.reader),c=cls(r);if(!g.has(c))g.set(c,[]);g.get(c).push(l)}return [...g].sort((a,b)=>{const ra=S.readers.get(a[1][0].reader),rb=S.readers.get(b[1][0].reader);const ka=ra?clsKey(ra):[999,''],kb=rb?clsKey(rb):[999,''];return ka[0]-kb[0]||String(ka[1]).localeCompare(String(kb[1]),'kk')})}
+function rDash(){const t=D.t,mo=t.slice(0,7);let o=0,rt=0,reading=0;for(const l of S.loans.values()){if(l.out===t)o++;if(l.ret===t)rt++;if(!l.ret)reading++}
+ $('#demo').hidden=![...S.readers.values()].some(r=>r.demo);
+ const copies=[...S.books.values()].reduce((a,b)=>a+(+b.total||1),0);
+ $('#kpi').innerHTML=[['Оқырмандар',S.readers.size],['Кітап атауы',S.books.size,copies+' дана'],['Қордың құны',money([...S.books.values()].reduce((s,b)=>s+sum(b),0)).replace(' ₸',''),'теңге'],['Қазір оқылуда',reading],['Мерзімі өткен',D.over.length,'',D.over.length?'r':''],['Бүгін берілді',o],['Бүгін қайтарылды',rt]].map(([a,b,c,k])=>`<div class="kpi ${k||''}"><b>${b}</b><span>${a}</span>${c?`<small>${c}</small>`:''}</div>`).join('');
+ const[a,,sy]=schoolYear();const ms=[];for(let i=0;i<12;i++){const mm=(8+i)%12+1;ms.push((mm>=9?sy:sy+1)+'-'+pad(mm))}
+ const cnt=Object.fromEntries(ms.map(k=>[k,0]));for(const l of S.loans.values())if(!l.tb&&l.out.slice(0,7)in cnt)cnt[l.out.slice(0,7)]++;const mx=Math.max(1,...Object.values(cnt));
+ $('#mTitle').textContent=`${sy}–${sy+1} оқу жылы: айлар бойынша берілген кітаптар`;
+ $('#mChart').innerHTML=ms.map(k=>`<div class="mb${k===mo?' cur':''}"><i>${cnt[k]||''}</i><div style="height:${cnt[k]/mx*82}%"></div><span>${MON[+k.slice(5)-1].slice(0,3)}</span></div>`).join('');
+ const g=groupOver();$('#overPdf').hidden=!g.length;
+ $('#over').innerHTML=g.length?g.map(([c,ls])=>`<div class="og"><h4>${esc(c)} <small>${ls.length}</small></h4>${ls.map(l=>`<div class="orow" data-r="${esc(l.reader)}"><span>${esc(S.readers.get(l.reader)?.name||'—')}</span><span class="mut">${esc(S.books.get(l.book)?.title||'—')}</span><span class="red">${late(l.due)} күн</span></div>`).join('')}</div>`).join(''):'<p class="mut">Мерзімі өткен кітап жоқ.</p>';
+ const rc=new Map(),cc=new Map(),bc=new Map();for(const l of S.loans.values()){if(l.tb)continue;if(l.out.slice(0,7)===mo)rc.set(l.reader,(rc.get(l.reader)||0)+1);bc.set(l.book,(bc.get(l.book)||0)+1);const r=S.readers.get(l.reader);if(r?.cat==='оқушы'&&l.out>=a)cc.set(cls(r),(cc.get(cls(r))||0)+1)}
+ $('#topRT').textContent=`${MON[+mo.slice(5)-1]} айының үздік 10 оқырманы`;
+ $('#topR').innerHTML=bars([...rc].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([id,v])=>{const r=S.readers.get(id);return[`<b>${esc(r?.name||'—')}</b> <span class="mut">${esc(cls(r))}</span>`,v,` data-r="${esc(id)}" style="cursor:pointer"`]}));
+ $('#topC').innerHTML=bars([...cc].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([c,v])=>[esc(c),v]));
+ $('#topB').innerHTML=bars([...bc].sort((x,y)=>y[1]-x[1]).slice(0,10).map(([id,v])=>{const b=S.books.get(id);return[`<b>${esc(b?.title||'—')}</b> <span class="mut">${esc(b?.author||'')}</span>`,v,` data-b="${esc(id)}" style="cursor:pointer"`]}))}
+
+function rIssue(){$('#dlR').innerHTML=[...S.readers.values()].map(r=>`<option value="${esc(r.no+' — '+r.name)}">${esc(cls(r))}</option>`).join('');
+ $('#dlB').innerHTML=[...S.books.values()].map(b=>`<option value="${esc(b.inv+' — '+b.title)}">${esc(b.author||'')}</option>`).join('');
+ if(!$('#iOut').value){$('#iOut').value=D.t;$('#iDue').value=addDays(D.t,+S.settings.days||14)}
+ showR();showB();
+ const f=$('#aF').value.toLowerCase();const list=[...S.loans].filter(([,l])=>!l.ret&&!l.tb).filter(([,l])=>{if(!f)return true;const r=S.readers.get(l.reader),b=S.books.get(l.book);return(r?.name+' '+cls(r).replace(/[«»]/g,'')+' '+b?.title).toLowerCase().includes(f)}).sort((x,y)=>x[1].due.localeCompare(y[1].due));
+ $('#aList').innerHTML=list.length?list.slice(0,300).map(([id,l])=>{const r=S.readers.get(l.reader),b=S.books.get(l.book);return`<tr><td><b data-r="${esc(l.reader)}" style="cursor:pointer">${esc(r?.name||'—')}</b></td><td>${esc(cls(r))}</td><td>${esc(b?.title||'—')}</td><td>${fmt(l.out)}</td><td>${fmt(l.due)}</td><td>${chip(l)}</td><td class="act"><button class="lnk" data-ret="${esc(id)}">Қайтару</button><button class="lnk" data-ext="${esc(id)}">+7 күн</button></td></tr>`}).join(''):'<tr><td colspan="7" class="mut">Қазір берілген кітап жоқ.</td></tr>'}
+const norm=v=>v.split(' — ')[0].replace(/^[RB]:/i,'').trim().toLowerCase();
+function resolve(col,key,v){v=norm(v);if(!v)return null;for(const[id,x]of S[col])if(String(x[key]).toLowerCase()===v)return id;const m=[...S[col]].filter(([,x])=>(col==='readers'?x.name:x.title).toLowerCase().includes(v));return m.length===1?m[0][0]:null}
+function showR(){selR=resolve('readers','no',$('#iR').value);const r=S.readers.get(selR);const ov=D.rOver.get(selR);$('#iRc').innerHTML=r?`<b>${esc(r.name)}</b><span>Формуляр № ${esc(r.no)} · ${esc(cls(r))}</span><span>Қолында: ${D.rAct.get(selR)||0} кітап${ov?` · <em class="r">мерзімі өткен: ${ov}</em>`:''}</span>`:$('#iR').value.trim()?'<span>Табылмады немесе бірнеше сәйкестік бар — тізімнен таңдаңыз</span>':'<span>Оқырманды таңдаңыз</span>'}
+function showB(){selB=resolve('books','inv',$('#iB').value);const b=S.books.get(selB);const a=selB?avail(selB):0;$('#iBc').innerHTML=b?`<b>${esc(b.title)}</b><span>${esc(b.author||'')} · инв. ${esc(b.inv)}</span><span>${a>0?`<em class="g">Сөреде: ${a} дана</em>`:`<em class="r">Сөреде жоқ · қолында: ${esc(holders(selB).join(', '))}</em>`}</span>`:$('#iB').value.trim()?'<span>Табылмады немесе бірнеше сәйкестік бар — тізімнен таңдаңыз</span>':'<span>Кітапты таңдаңыз</span>'}
+
+function rReaders(){setOpts('#rc',[...classes(),'мұғалім','қызметкер'],'Барлық сынып');const q=$('#rq').value.toLowerCase(),fc=$('#rc').value,fk=$('#rk').value;
+ const list=[...S.readers].filter(([,r])=>(!fc||cls(r)===fc)&&(!fk||r.cat===fk)&&(!q||(r.name+' '+r.no).toLowerCase().includes(q))).sort(([,a],[,b])=>{const ka=clsKey(a),kb=clsKey(b);return ka[0]-kb[0]||String(ka[1]).localeCompare(String(kb[1]),'kk')||a.name.localeCompare(b.name,'kk')});
+ $('#rCount').textContent=list.length+' оқырман';
+ $('#rT').innerHTML=list.slice(0,300).map(([id,r])=>`<tr data-r="${esc(id)}"><td>${esc(r.no)}</td><td><b>${esc(r.name)}</b></td><td>${esc(cls(r))}</td><td>${esc(r.phone||'')}</td><td>${D.rAct.get(id)||0}${D.rOver.get(id)?' <span class="chip r">!</span>':''}</td><td>${D.rAll.get(id)||0}</td><td class="act"><button class="lnk" data-edit-r="${esc(id)}">Өңдеу</button><button class="lnk red" data-del-r="${esc(id)}">Жою</button></td></tr>`).join('')+(list.length>300?'<tr><td colspan="7" class="mut">Алғашқы 300 көрсетілді — іздеуді нақтылаңыз.</td></tr>':'')+(list.length?'':'<tr><td colspan="7" class="mut">Оқырман табылмады.</td></tr>')}
+function rBooks(){const q=$('#bq').value.toLowerCase(),fs=$('#bs').value,fl=$('#bl').value;
+ const list=[...S.books].filter(([,b])=>(!fs||b.section===fs)&&(!fl||b.lang===fl)&&(!q||(b.title+' '+b.author+' '+b.inv).toLowerCase().includes(q))).sort(([,a],[,b])=>String(a.inv).localeCompare(String(b.inv),undefined,{numeric:true}));
+ 
+ $('#bT').innerHTML=list.slice(0,300).map(([id,b])=>{const a=avail(id);return`<tr data-b="${esc(id)}"><td>${esc(b.inv)}</td><td><b>${esc(b.title)}</b></td><td>${esc(b.author||'')}</td><td>${esc(b.year||'')}</td><td>${esc(b.lang||'')}</td><td>${esc(b.section||'')}</td><td>${money(b.price)}</td><td>${esc(b.total||1)}</td><td>${money(sum(b))}</td><td>${a>0?`<span class="chip g">${a}</span>`:'<span class="chip r">0</span>'}</td><td class="act"><button class="lnk" data-edit-b="${esc(id)}">Өңдеу</button><button class="lnk red" data-del-b="${esc(id)}">Жою</button></td></tr>`}).join('')+(list.length>300?'<tr><td colspan="11" class="mut">Алғашқы 300 көрсетілді — іздеуді нақтылаңыз.</td></tr>':'')+(list.length?'':'<tr><td colspan="11" class="mut">Кітап табылмады.</td></tr>')
+ const tv=list.reduce((s,[,b])=>s+sum(b),0),tc=list.reduce((s,[,b])=>s+(+b.total||1),0);$('#bCount').textContent=`${list.length} атау · ${tc} дана · жалпы сомасы ${money(tv)}`}
+
+function rText(){const cs=classes();setOpts('#tC',cs);setOpts('#tC2',cs);
+ setOpts('#tB',[...S.books].filter(([,b])=>b.section==='оқулық').sort((a,b)=>a[1].title.localeCompare(b[1].title,'kk')).map(([id,b])=>[id,`${b.title} (сөреде ${avail(id)})`]));
+ if(!$('#tDue').value)$('#tDue').value=S.settings.tbDue||schoolYear()[2]+1+'-05-25';
+ const c=$('#tC2').value;const studs=[...S.readers].filter(([,r])=>r.cat==='оқушы'&&cls(r)===c);const ids=new Set(studs.map(x=>x[0]));
+ const by=new Map();for(const[id,l]of S.loans)if(l.tb&&ids.has(l.reader)&&l.out>=schoolYear()[0]){if(!by.has(l.book))by.set(l.book,[]);by.get(l.book).push([id,l])}
+ $('#tList').innerHTML=by.size?[...by].map(([bid,ls])=>{const b=S.books.get(bid),open=ls.filter(([,l])=>!l.ret);return`<div class="og"><h4>${esc(b?.title||'—')} <span class="mut" style="font-weight:400">· қайтарды ${ls.length-open.length}/${ls.length}</span></h4>${open.length?open.map(([id,l])=>`<div class="orow" style="cursor:default"><span>${esc(S.readers.get(l.reader)?.name||'—')}</span><span>${chip(l)}</span><button class="lnk" data-ret="${esc(id)}">Қайтарды</button></div>`).join('')+`<div class="row end" style="margin-top:8px"><button class="btn ghost" data-retall="${esc(bid)}">Барлығы қайтарды</button></div>`:'<p class="mut">Барлығы қайтарды.</p>'}</div>`}).join(''):`<p class="mut">${c?'Бұл сыныпқа биыл оқулық берілмеген.':'Алдымен оқушыларды тіркеңіз.'}</p>`;
+ const ov=[...S.loans.values()].filter(l=>l.tb&&!l.ret&&l.due<D.t);const g=new Map();for(const l of ov){const c2=cls(S.readers.get(l.reader));if(!g.has(c2))g.set(c2,[]);g.get(c2).push(l)}
+ $('#tOver').innerHTML=g.size?[...g].map(([c2,ls])=>`<div class="og"><h4>${esc(c2)} <small>${ls.length}</small></h4>${ls.map(l=>`<div class="orow" data-r="${esc(l.reader)}"><span>${esc(S.readers.get(l.reader)?.name||'—')}</span><span class="mut">${esc(S.books.get(l.book)?.title||'—')}</span><span class="red">${late(l.due)} күн</span></div>`).join('')}</div>`).join(''):'<p class="mut">Мерзімі өткен оқулық жоқ.</p>'}
+
+function qrItems(){const t=$('#qT').value,f=$('#qF').value;return t==='r'?[...S.readers.values()].filter(r=>!f||cls(r)===f).sort((a,b)=>a.no.localeCompare(b.no)).map(r=>['R:'+r.no,r.name,`№ ${r.no} · ${cls(r)}`]):[...S.books.values()].filter(b=>!f||b.section===f).sort((a,b)=>String(a.inv).localeCompare(String(b.inv),undefined,{numeric:true})).map(b=>['B:'+b.inv,b.title,`инв. ${b.inv} · ${b.author||''}`])}
+const labHTML=items=>items.map(([c,n,s])=>`<div class="lab"><img src="${qrURL(c)}" alt=""><b>${esc(n)}</b><small>${esc(s)}</small><small>№52 мектеп кітапханасы</small></div>`).join('');
+function rQR(){const t=$('#qT').value;setOpts('#qF',t==='r'?[...classes(),'мұғалім','қызметкер']:['көркем әдебиет','оқулық','анықтамалық','ғылыми-танымдық'],t==='r'?'Барлық оқырман':'Барлық кітап');const it=qrItems();$('#qCount').textContent=it.length+' жапсырма';$('#qSheet').innerHTML=it.length?labHTML(it.slice(0,400)):'<p class="mut">Тізім бос.</p>'}
+
+function repData(){const a=$('#pA').value,b=$('#pB').value;const L=[...S.loans.values()].filter(l=>l.out>=a&&l.out<=b);const books=L.filter(l=>!l.tb);
+ const byC=new Map(),byB=new Map();for(const l of books){const c=cls(S.readers.get(l.reader));byC.set(c,(byC.get(c)||0)+1);byB.set(l.book,(byB.get(l.book)||0)+1)}
+ return{a,b,L,books,tb:L.length-books.length,ret:[...S.loans.values()].filter(l=>l.ret&&l.ret>=a&&l.ret<=b).length,readers:new Set(books.map(l=>l.reader)).size,newR:[...S.readers.values()].filter(r=>r.reg>=a&&r.reg<=b).length,byC:[...byC].sort((x,y)=>y[1]-x[1]),byB:[...byB].sort((x,y)=>y[1]-x[1]).slice(0,10),over:D.over.length,copies:[...S.books.values()].reduce((s,b)=>s+(+b.total||1),0),value:[...S.books.values()].reduce((s,b)=>s+sum(b),0)}}
+function repHTML(d,pdf){const k=[['Берілген кітап',d.books.length],['Берілген оқулық',d.tb],['Қайтарылған',d.ret],['Белсенді оқырман',d.readers],['Жаңа оқырман',d.newR],['Қазір мерзімі өткен',d.over],['Қор: дана',d.copies],['Қор құны, ₸',money(d.value).replace(' ₸','')]];
+ return`${pdf?`<h2 style="font-size:20px">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</h2>`:''}<h3>Есеп: ${fmt(d.a)} – ${fmt(d.b)}</h3><div class="kpis">${k.map(([n,v])=>`<div class="kpi"><b>${v}</b><span>${n}</span></div>`).join('')}</div>
+ <div class="g2"><div class="panel"><h3>Сыныптар бойынша</h3>${bars(d.byC.map(([c,v])=>[esc(c),v]))}</div><div class="panel"><h3>Ең көп оқылған кітаптар</h3>${bars(d.byB.map(([id,v])=>[esc(S.books.get(id)?.title||'—'),v]))}</div></div>
+ <div class="panel"><h3>Берілген кітаптар тізімі (${d.L.length})</h3>${d.L.length?`<table${pdf?'':' class="stack"'}><thead><tr><th>Оқырман</th><th>Сынып</th><th>Кітап</th><th>Берілді</th><th>Қайтарылды</th></tr></thead><tbody>${d.L.sort((x,y)=>x.out.localeCompare(y.out)).slice(0,pdf?2000:300).map(l=>`<tr><td>${esc(S.readers.get(l.reader)?.name||'—')}</td><td>${esc(cls(S.readers.get(l.reader)))}</td><td>${esc(S.books.get(l.book)?.title||'—')}${l.tb?' (оқулық)':''}</td><td>${fmt(l.out)}</td><td>${fmt(l.ret)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Бұл кезеңде кітап берілмеген.</p>'}</div>`}
+function setPer(p){const[y,m]=D.t.split('-').map(Number);let a,b;if(p==='m'){a=`${y}-${pad(m)}-01`;b=ymd(new Date(y,m,0))}else if(p==='q'){const q=Math.floor((m-1)/3)*3;a=`${y}-${pad(q+1)}-01`;b=ymd(new Date(y,q+3,0))}else{[a,b]=schoolYear()}$('#pA').value=a;$('#pB').value=b;render()}
+function rRep(){if(!$('#pA').value){const[a]=schoolYear();$('#pA').value=a;$('#pB').value=D.t}$('#rep').innerHTML=repHTML(repData())}
+
+/* ---------- render ---------- */
+let raf=0;function sched(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function render(){derive();({dashboard:rDash,issue:rIssue,readers:rReaders,books:rBooks,textbooks:rText,qr:rQR,reports:rRep})[cur]()}
+const VIEWS=['dashboard','issue','readers','books','textbooks','qr','reports'];
+function route(){const v=location.hash.slice(1);cur=VIEWS.includes(v)?v:'dashboard';$$('.view').forEach(s=>s.hidden=s.id!=='v-'+cur);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-r],[data-b]');if(!t)return;const d=t.dataset;
+ if(d.close!=null)return closeDlg();
+ if(d.ret)return retLoan(d.ret);if(d.ext)return extLoan(d.ext);
+ if(d.editR)return editReader(d.editR);if(d.delR)return delReader(d.delR);if(d.editB)return editBook(d.editB);if(d.delB)return delBook(d.delB);
+ if(d.retall){const c=$('#tC2').value;const ls=[...S.loans].filter(([,l])=>l.tb&&!l.ret&&l.book===d.retall&&cls(S.readers.get(l.reader))===c);if(!await ask(`${ls.length} оқушының оқулығын қайтарылды деп белгілеу керек пе?`))return;await Promise.all(ls.map(([id,l])=>put('loans',id,{...l,ret:D.t})));return toast('Белгіленді')}
+ if(d.per)return setPer(d.per);
+ if(t.closest('#sres')){$('#sres').hidden=true;$('#q').value=''}
+ if(d.r&&!e.target.closest('button:not([data-r])'))return profile(d.r);if(d.b&&!e.target.closest('button:not([data-b])'))return bookInfo(d.b)});
+$('#q').addEventListener('input',()=>{const v=$('#q').value.trim().toLowerCase(),box=$('#sres');if(v.length<2){box.hidden=true;return}derive();
+ const rs=[...S.readers].filter(([,r])=>(r.name+' '+r.no+' '+cls(r).replace(/[«»]/g,'')).toLowerCase().includes(v)).slice(0,6);
+ const bs=[...S.books].filter(([,b])=>(b.title+' '+(b.author||'')+' '+b.inv).toLowerCase().includes(v)).slice(0,8);
+ box.innerHTML=(rs.length?'<h5>Оқырмандар</h5>'+rs.map(([id,r])=>`<button data-r="${esc(id)}"><b>${esc(r.name)}</b><span>№ ${esc(r.no)} · ${esc(cls(r))} · қолында ${D.rAct.get(id)||0}</span></button>`).join(''):'')+(bs.length?'<h5>Кітаптар</h5>'+bs.map(([id,b])=>{const a=avail(id),h=holders(id);return`<button data-b="${esc(id)}"><b>${esc(b.title)}</b><span>${esc(b.author||'')} · инв. ${esc(b.inv)} · ${a>0?`<em class="g">Сөреде: ${a} дана</em>`:'<em class="r">Сөреде жоқ</em>'}${h.length?' · қолында: '+esc(h.slice(0,3).join(', '))+(h.length>3?'…':''):''}</span></button>`}).join(''):'')||'<p class="mut" style="padding:8px">Ештеңе табылмады.</p>';box.hidden=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sres').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('#sres').hidden=true});
+['rq','rc','rk','bq','bs','bl','aF','tC2','qT','qF','pA','pB'].forEach(i=>$('#'+i).addEventListener('input',()=>{if(i==='qT')$('#qF').value='';render()}));
+$('#iR').addEventListener('input',showR);$('#iB').addEventListener('input',showB);
+$('#iR').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showR();if(selR)$('#iB').focus()}});
+$('#iB').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showB();if(selB)$('#iGo').focus()}});
+$('#iOut').addEventListener('change',()=>{$('#iDue').value=addDays($('#iOut').value||D.t,+S.settings.days||14)});
+$('#iClr').onclick=()=>{$('#iR').value='';$('#iB').value='';msg('#iMsg','');showR();showB();$('#iR').focus()};
+$('#iGo').onclick=async()=>{derive();showR();showB();if(!selR||!selB)return msg('#iMsg','Оқырман мен кітапты таңдаңыз','r');if(avail(selB)<1)return msg('#iMsg','Бұл кітаптың барлық даналары берілген','r');
+ if([...S.loans.values()].some(l=>!l.ret&&l.reader===selR&&l.book===selB)&&!await ask('Бұл оқырманда осы кітап бар. Тағы бір дана беру керек пе?'))return;
+ const out=$('#iOut').value||D.t,due=$('#iDue').value||addDays(out,+S.settings.days||14),r=S.readers.get(selR),b=S.books.get(selB);
+ if(await put('loans',nid('L'),{reader:selR,book:selB,out,due,ret:null,tb:false})){msg('#iMsg',`Берілді: «${b.title}» → ${r.name}, мерзімі ${fmt(due)}`,'g');$('#iB').value='';showB();$('#iB').focus()}};
+async function doReturn(){derive();const bid=resolve('books','inv',$('#rB').value);if(!bid)return msg('#rMsg','Кітап табылмады','r');const ls=[...S.loans].filter(([,l])=>l.book===bid&&!l.ret);
+ if(!ls.length)return msg('#rMsg','Бұл кітап ешкімге берілмеген','r');if(ls.length===1){await retLoan(ls[0][0]);msg('#rMsg',`Қайтарылды: «${S.books.get(bid).title}» — ${S.readers.get(ls[0][1].reader)?.name||''}`,'g');$('#rB').value='';return $('#rB').focus()}
+ $('#rMsg').className='msg';$('#rMsg').innerHTML='Бұл кітап бірнеше оқырманда. Кім қайтарды?'+ls.map(([id,l])=>`<div class="orow" style="cursor:default"><span>${esc(S.readers.get(l.reader)?.name||'—')}</span><span>${chip(l)}</span><button class="lnk" data-ret="${esc(id)}">Қайтарды</button></div>`).join('')}
+$('#rGo').onclick=doReturn;$('#rB').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doReturn()}});
+$$('[data-scan]').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files[0];inp.value='';if(!f)return;toast('QR оқылуда…');try{await lib(JQR);const img=await createImageBitmap(f);const sc=Math.min(1,1400/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+ if(!r)return toast('Суретте QR-код табылмады');const tgt=$('#'+inp.dataset.scan);tgt.value=r.data;tgt.dispatchEvent(new Event('input'));tgt.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));toast('Оқылды: '+r.data)}catch(e){toast('Суретті оқу мүмкін болмады')}}));
+$('#rAdd').onclick=()=>editReader();$('#bAdd').onclick=()=>editBook();
+$('#rImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)impReaders(f)};$('#bImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)impBooks(f)};
+$('#rTpl').onclick=()=>xlsx('Оқырмандар үлгі.xlsx',[['Оқырмандар',[{'Аты-жөні':'Сәрсенов Әли','Сынып':'7','Литер':'Ә','Санаты':'оқушы','Телефон':'+7 700 000 00 00'}]]]);
+$('#bTpl').onclick=()=>xlsx('Кітап қоры үлгі.xlsx',[['Кітаптар',[{'Инв. нөмір':'1001','Атауы':'Абай жолы','Авторы':'М. Әуезов','Жылы':'2015','Тілі':'қазақ','Бөлімі':'көркем әдебиет','Саны':3,'Бағасы':1500}]]]);
+$('#tGo').onclick=async()=>{derive();const c=$('#tC').value,b=$('#tB').value,due=$('#tDue').value;if(!c||!b||!due)return msg('#tMsg','Сыныпты, оқулықты және мерзімді таңдаңыз','r');
+ const has=new Set([...S.loans.values()].filter(l=>!l.ret&&l.book===b).map(l=>l.reader));const need=[...S.readers].filter(([id,r])=>r.cat==='оқушы'&&cls(r)===c&&!has.has(id));
+ if(!need.length)return msg('#tMsg','Бұл сыныптың барлық оқушысында осы оқулық бар','r');const a=avail(b);
+ if(a<need.length){if(!a)return msg('#tMsg','Бұл оқулық сөреде қалмаған','r');if(!await ask(`Сөреде ${a} дана ғана бар, ал ${need.length} оқушыға керек. Алғашқы ${a} оқушыға беру керек пе?`))return;need.length=a}
+ msg('#tMsg','Берілуде…');await Promise.all(need.map(([id])=>put('loans',nid('L'),{reader:id,book:b,out:D.t,due,ret:null,tb:true})));msg('#tMsg',`${c} сыныбының ${need.length} оқушысына «${S.books.get(b).title}» берілді`,'g');$('#tC2').value=c;render()};
+$('#tDue').addEventListener('change',()=>{S.settings.tbDue=$('#tDue').value;putSettings()});
+$('#overPdf').onclick=()=>{derive();pdfFrom(`<h2 style="font-size:20px">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</h2><h3>Мерзімі өткен кітаптар · ${fmt(D.t)}</h3>${groupOver().map(([c,ls])=>`<h4 style="margin-top:14px">${esc(c)} (${ls.length})</h4><table><thead><tr><th>Оқушы</th><th>Кітап</th><th>Мерзімі</th><th>Кешігу</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${esc(S.readers.get(l.reader)?.name||'—')}</td><td>${esc(S.books.get(l.book)?.title||'—')}</td><td>${fmt(l.due)}</td><td>${late(l.due)} күн</td></tr>`).join('')}</tbody></table>`).join('')}`,`Мерзімі өткен кітаптар ${D.t}.pdf`)};
+$('#qPdf').onclick=()=>{const it=qrItems();if(!it.length)return toast('Тізім бос');pdfFrom(`<div class="labels">${labHTML(it)}</div>`,($('#qT').value==='r'?'Оқырман QR':'Кітап QR')+($('#qF').value?' '+$('#qF').value.replace(/[«»]/g,''):'')+'.pdf')};
+$('#pX').onclick=()=>{derive();const d=repData();xlsx(`Кітапхана есебі ${d.a} - ${d.b}.xlsx`,[['Жиынтық',[{'Кезең':fmt(d.a)+' – '+fmt(d.b),'Берілген кітап':d.books.length,'Берілген оқулық':d.tb,'Қайтарылған':d.ret,'Белсенді оқырман':d.readers,'Жаңа оқырман':d.newR,'Мерзімі өткен (қазір)':d.over,'Қордағы дана':d.copies,'Қордың құны, ₸':d.value}]],['Сыныптар',d.byC.map(([c,v])=>({'Сынып':c,'Берілген кітап':v}))],['Танымал кітаптар',d.byB.map(([id,v])=>({'Кітап':S.books.get(id)?.title||'','Авторы':S.books.get(id)?.author||'','Берілді':v}))],['Берілген кітаптар',d.L.map(loanRow)]])};
+$('#pP').onclick=()=>{derive();const d=repData();pdfFrom(repHTML(d,true),`Кітапхана есебі ${d.a} - ${d.b}.pdf`)};
+$('#bak').onclick=()=>{derive();backup()};
+$('#setB').onclick=()=>{openDlg(`<h3>Баптаулар</h3><div class="form"><label>Кітап беру мерзімі (күн)<input id="sD" type="number" min="1" value="${esc(S.settings.days||14)}"></label><p class="mut" style="margin:0">Деректер Cloudflare бұлтында сақталады. Басқа құрылғылардағы өзгерістер 15 секунд сайын жаңарады.</p>
+ <button class="btn ghost" id="sBak">Резервтік көшірме жүктеу (Excel)</button>${[...S.readers.values()].some(r=>r.demo)?'<button class="btn ghost" id="sDemo" style="color:var(--r)">Мысал деректерді өшіру</button>':''}</div><div class="row end"><button class="btn ghost" id="sOut">Шығу</button><button class="btn" data-close>Жабу</button></div>`);
+ $('#sOut').onclick=async()=>{try{await api('logout',{method:'POST'})}catch(e){}location.reload()};
+ $('#sD').onchange=()=>{S.settings.days=Math.max(1,parseInt($('#sD').value)||14);putSettings();$('#iDue').value=addDays($('#iOut').value||D.t,S.settings.days)};
+ $('#sBak').onclick=()=>{derive();backup()};
+ const sd=$('#sDemo');if(sd)sd.onclick=async()=>{if(!await ask('Барлық мысал оқырмандар, кітаптар және беру жазбалары өшіріледі. Жалғастыру керек пе?','Өшіру'))return;toast('Өшірілуде…');const ps=[];for(const c of['loans','readers','books'])for(const[id,x]of[...S[c]])if(x.demo)ps.push(del(c,id));await Promise.all(ps);toast('Мысал деректер өшірілді')}};
+
+/* ---------- init ---------- */
+let since=0,poll=null;
+function apply(rows){for(const r of rows){if(pend.has(r.col+'/'+r.id))continue;if(r.col==='settings'){if(r.id==='main'&&r.data)Object.assign(S.settings,r.data);continue}if(!S[r.col])continue;if(r.data)S[r.col].set(r.id,r.data);else S[r.col].delete(r.id)}sched()}
+async function sync(){if(document.hidden)return;try{const j=await api('data?since='+Math.max(0,since-15000));apply(j.rows);since=j.now;$('#st').textContent='бұлтта сақталады'}catch(e){if(e.message!=='auth'&&e.message!=='setup')$('#st').textContent='байланыс жоқ — қайта қосылуда…'}}
+function showLogin(){clearInterval(poll);$('#gate').hidden=false;$('#gfields').hidden=false;setTimeout(()=>$('#lPass').focus(),50)}
+function showSetup(m){$('#gate').hidden=false;$('#gfields').hidden=true;$('#gmsg').innerHTML='Сервер әлі бапталмаған. Cloudflare Pages баптауларында мыналарды қосыңыз: '+m.map(x=>'<code>'+esc(x)+'</code>').join(', ')}
+async function start(){$('#gate').hidden=true;$('#st').textContent='жүктелуде…';const j=await api('data?since=0');for(const c of COLS)S[c]=new Map();apply(j.rows);since=j.now;$('#st').textContent='бұлтта сақталады';clearInterval(poll);poll=setInterval(sync,15000)}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lGo').disabled=true;$('#gmsg').textContent='';try{await api('login',{method:'POST',body:JSON.stringify({login:$('#lLogin').value,password:$('#lPass').value})});$('#lPass').value='';await start()}catch(err){$('#gmsg').textContent=err.message==='server'?'Сервер жауап бермеді. Сайт Cloudflare Pages-те ашылғанына көз жеткізіңіз.':err.message}finally{$('#lGo').disabled=false}};
+addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#gate').hidden)sync()});
+addEventListener('beforeunload',e=>{if(Q.length||pend.size){e.preventDefault();e.returnValue=''}});
+route();
+start().catch(e=>{if(e.message==='server'||e.message==='Интернет байланысы жоқ'){$('#gate').hidden=false;$('#gfields').hidden=true;$('#gmsg').textContent=e.message==='server'?'Сервер табылмады. Бұл бет тек Cloudflare Pages-те жұмыс істейді.':e.message}});
+}
+</script>
+</body>
+</html>

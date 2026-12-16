@@ -30,6 +30,9 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+        // Электронды формуляр мен оның API-і SPA-дан бөлек жұмыс істейді
+        globIgnores: ['formulyar/**'],
+        navigateFallbackDenylist: [/\/formulyar(\/|$)/, /\/api\//],
         runtimeCaching: [
           {
             // Бұрын ашылған кітап файлдары мен мұқабалар офлайн қолжетімді

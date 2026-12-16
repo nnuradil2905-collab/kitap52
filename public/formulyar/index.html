@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#0f1a2e,#e7edf8);--mut:light-dark(#5a677e,#97a5bf);--line:light-dark(#dde4ef,#24324e);--soft:light-dark(#f1f5fd,#131e33);--blue:light-dark(#1747a6,#7aa2ff);--hd:light-dark(#1747a6,#0f2a63);--r:light-dark(#c62f22,#ff7f70);--a:light-dark(#9a6200,#f2b544);--g:light-dark(#17803f,#62d394)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1424);--ink:light-dark(#0f1a2e,#e7edf8);--mut:light-dark(#5a677e,#97a5bf);--line:light-dark(#dde4ef,#24324e);--soft:light-dark(#f1f5fd,#131e33);--blue:light-dark(#1747a6,#7aa2ff);--hd:light-dark(#1747a6,#0f2a63);--r:light-dark(#c62f22,#ff7f70);--a:light-dark(#9a6200,#f2b544);--g:light-dark(#17803f,#62d394);--page:light-dark(#cfe8f7,#0a1830);--gold:light-dark(#c9a227,#e0bb4a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.28' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M48 30c-8 0-13 5-13 11s5 9 9 6M48 30c8 0 13 5 13 11s-5 9-9 6M48 66c-8 0-13-5-13-11s5-9 9-6M48 66c8 0 13-5 13-11s-5-9-9-6M48 36v24M36 48h24'/%3E%3Cpath d='M0 0l8 8M96 0l-8 8M0 96l8-8M96 96l-8-8'/%3E%3C/g%3E%3C/svg%3E") center top/96px,linear-gradient(180deg,var(--page),light-dark(#e6f3fb,#0d1f3d) 60vh) fixed;background-color:var(--page);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{line-height:1.15;margin:0 0 .6em}h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}h3{font-size:19px}h4{font-size:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}.mut{color:var(--mut)}.red{color:var(--r)}
 input,select,button{font:inherit;font-size:16px}
@@ -38,7 +38,7 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-.top{background:var(--hd);color:#fff;position:relative;z-index:5}
+.top{background:var(--hd);color:#fff;position:relative;z-index:5;border-bottom:4px solid var(--gold)}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-block:18px 14px}
 .brand{display:flex;gap:14px;align-items:center;flex:1 1 380px}.brand svg{flex:none}
 .brand h1{font-size:clamp(19px,2.3vw,25px);font-weight:800;margin:0}.brand p{margin:2px 0 0;opacity:.85;font-size:14px}
@@ -65,7 +65,7 @@ nav{display:flex;gap:4px;padding-bottom:0}nav a{color:#fff;opacity:.8;text-decor
 </header>
 
 <style>
-main{padding-block:24px 48px}.view>h2{margin-top:4px}
+main.wrap{padding-block:28px 48px}.view>.scroll,#qSheet,#rep>.kpis{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:0 6px 24px #0c2a5a14}#qSheet{padding:14px}#rep>.kpis{padding:14px}.panel{box-shadow:0 6px 24px #0c2a5a14}.view>h2{display:inline-block;background:var(--bg);padding:6px 16px;border-radius:12px;border-left:6px solid var(--gold)}.view>h2{margin-top:4px}
 .panel{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;background:var(--bg)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.g2>.panel{margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
@@ -167,7 +167,7 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:
 .form{display:grid;gap:12px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1a2e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw}
 #gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--mut)}
+footer{border-top:1px solid var(--line);background:var(--bg);padding:18px 0 30px;font-size:13px;color:var(--mut)}
 </style>
 <div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>
 <dialog id="dlg"><div id="dlgB"></div></dialog>

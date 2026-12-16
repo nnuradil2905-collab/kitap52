@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../favicon.svg">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1747a6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Формуляр 52">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>№52 мектеп кітапханасы — электронды формуляр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
@@ -50,7 +57,7 @@ nav{display:flex;gap:4px;padding-bottom:0}nav a{color:#fff;opacity:.8;text-decor
       <div><h1>№52 Б.Аралбаев атындағы орта мектеп кітапханасы</h1><p>Электронды формуляр · <span id="st">Жүктелуде…</span></p></div>
     </div>
     <div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="Іздеу: оқушы, сынып, кітап, автор, инв. нөмір"><div id="sres" hidden></div></div>
-    <button id="setB" class="btn w">Баптаулар</button>
+    <button id="instB" class="btn w" hidden>Телефонға орнату</button><button id="setB" class="btn w">Баптаулар</button>
   </div>
   <nav class="wrap scroll">
     <a href="#dashboard">Басты бет</a><a href="#issue">Беру / қайтару</a><a href="#readers">Оқырмандар</a><a href="#books">Кітап қоры</a><a href="#textbooks">Оқулықтар</a><a href="#qr">QR-кодтар</a><a href="#reports">Есептер</a>
@@ -402,6 +409,14 @@ $('#setB').onclick=()=>{openDlg(`<h3>Баптаулар</h3><div class="form"><l
  $('#sBak').onclick=()=>{derive();backup()};
  const sd=$('#sDemo');if(sd)sd.onclick=async()=>{if(!await ask('Барлық мысал оқырмандар, кітаптар және беру жазбалары өшіріледі. Жалғастыру керек пе?','Өшіру'))return;toast('Өшірілуде…');const ps=[];for(const c of['loans','readers','books'])for(const[id,x]of[...S[c]])if(x.demo)ps.push(del(c,id));await Promise.all(ps);toast('Мысал деректер өшірілді')}};
 
+/* ---------- install (PWA) ---------- */
+let instEvt=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!standalone)$('#instB').hidden=false});
+addEventListener('appinstalled',()=>{$('#instB').hidden=true;toast('Қосымша орнатылды')});
+if(ios&&!standalone)$('#instB').hidden=false;
+$('#instB').onclick=async()=>{if(instEvt){instEvt.prompt();const r=await instEvt.userChoice.catch(()=>null);instEvt=null;if(r?.outcome==='accepted')$('#instB').hidden=true;return}
+ openDlg(`<h3>Телефонға орнату</h3>${ios?'<ol style="padding-left:20px;line-height:1.7"><li>Бетті <b>Safari</b> браузерінде ашыңыз.</li><li>Төмендегі <b>«Бөлісу»</b> батырмасын басыңыз (жоғары қараған көрсеткісі бар шаршы).</li><li><b>«Басты экранға қосу»</b> (Add to Home Screen) таңдаңыз.</li><li><b>«Қосу»</b> басыңыз — экранда «Формуляр 52» белгішесі пайда болады.</li></ol>':'<ol style="padding-left:20px;line-height:1.7"><li>Бетті <b>Chrome</b> браузерінде ашыңыз.</li><li>Жоғарғы оң жақтағы <b>⋮</b> мәзірін басыңыз.</li><li><b>«Қолданбаны орнату»</b> немесе <b>«Басты экранға қосу»</b> таңдаңыз.</li></ol>'}<div class="row end"><button class="btn" data-close>Түсінікті</button></div>`)};
 /* ---------- init ---------- */
 let since=0,poll=null;
 function apply(rows){for(const r of rows){if(pend.has(r.col+'/'+r.id))continue;if(r.col==='settings'){if(r.id==='main'&&r.data)Object.assign(S.settings,r.data);continue}if(!S[r.col])continue;if(r.data)S[r.col].set(r.id,r.data);else S[r.col].delete(r.id)}sched()}

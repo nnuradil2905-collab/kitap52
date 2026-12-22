@@ -1,7 +1,7 @@
 // Электронды формулярдың қызмет-жұмысшысы (service worker).
 // Бетті және кітапханаларды кэштейді, сондықтан қосымша желі нашар болса да тез ашылады.
 // Деректер (API) ешқашан кэштелмейді — олар әрқашан серверден алынады.
-const CACHE = 'formulyar52-v4'
+const CACHE = 'formulyar52-v5'
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mektep.webp', './mektep-sm.webp']
 
 self.addEventListener('install', (e) => {

@@ -3,10 +3,43 @@
 //   D1 binding:  DB  → sinama-db (кесте: formulyar_docs)
 //   Secret:      FORMULYAR_PASSWORD  — кітапханашының құпиясөзі
 //   Variable:    FORMULYAR_LOGIN     — логин (әдепкі: kitaphana)
+//   Variable:    FORMULYAR_TABLE     — мектептің кестесі (әдепкі: formulyar_docs, яғни №52 мектеп).
+//                                     Басқа мектепке басқа атау беріледі, мысалы formulyar_docs_2.
+//   Variable:    FORMULYAR_ONLY=1    — сайттың түбірі /formulyar/ бетіне бағытталады
 
 const COLS = new Set(['readers', 'books', 'loans', 'settings'])
 const enc = new TextEncoder()
 const DAY = 864e5
+
+// Мектептің кестесі: әр мектептің деректері бөлек кестеде
+const tableOf = (env) => (/^[a-z][a-z0-9_]{0,39}$/.test(env.FORMULYAR_TABLE || '') ? env.FORMULYAR_TABLE : 'formulyar_docs')
+const ready = new Set()
+async function ensureTable(env, T) {
+  if (ready.has(T)) return
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${T} (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT, updated INTEGER NOT NULL, PRIMARY KEY (col, id))`),
+    env.DB.prepare(`CREATE INDEX IF NOT EXISTS ${T}_upd ON ${T}(updated)`),
+  ])
+  ready.add(T)
+}
+
+// Мектептің атауы мен суреті (кіру бетіне де керек, сондықтан құпиясөзсіз беріледі)
+async function schoolInfo(env, T) {
+  const main = T === 'formulyar_docs'
+  const info = {
+    school: env.FORMULYAR_SCHOOL || (main ? '№52 Б.Аралбаев атындағы орта мектеп кітапханасы' : 'Мектеп кітапханасы'),
+    short: main ? '№52 мектеп кітапханасы' : 'Мектеп кітапханасы',
+    prefix: main ? '52' : 'F',
+    photo: main ? 'mektep.webp' : null,
+    only: env.FORMULYAR_ONLY === '1',
+  }
+  const row = await env.DB.prepare(`SELECT data FROM ${T} WHERE col = 'settings' AND id = 'main'`).first()
+  const s = row && row.data ? JSON.parse(row.data) : {}
+  for (const k of ['school', 'short', 'prefix']) if (s[k]) info[k] = s[k]
+  if (s.photo === '') info.photo = null
+  else if (s.photo) info.photo = s.photo
+  return info
+}
 
 const json = (o, status = 200, headers = {}) =>
   new Response(JSON.stringify(o), {
@@ -64,6 +97,10 @@ export async function onRequest({ request, env, params }) {
   if (!env.DB) missing.push('DB (D1 binding)')
   if (!env.FORMULYAR_PASSWORD) missing.push('FORMULYAR_PASSWORD (secret)')
   if (missing.length) return json({ error: 'setup', missing }, 503)
+  const T = tableOf(env)
+  await ensureTable(env, T)
+
+  if (path === 'info' && method === 'GET') return json(await schoolInfo(env, T))
 
   // Басқа сайттардан жіберілген сұрауларды қабылдамау
   if (method !== 'GET' && request.headers.get('x-f52') !== '1') return json({ error: 'forbidden' }, 403)
@@ -92,7 +129,7 @@ export async function onRequest({ request, env, params }) {
     const since = Math.max(0, parseInt(new URL(request.url).searchParams.get('since')) || 0)
     const now = Date.now()
     const { results } = await env.DB.prepare(
-      'SELECT col, id, data, updated FROM formulyar_docs WHERE updated > ?1' + (since ? '' : ' AND data IS NOT NULL'),
+      `SELECT col, id, data, updated FROM ${T} WHERE updated > ?1` + (since ? '' : ' AND data IS NOT NULL'),
     )
       .bind(since)
       .all()
@@ -112,9 +149,9 @@ export async function onRequest({ request, env, params }) {
       if (!COLS.has(o.col) || typeof o.id !== 'string' || !/^[\w-]{1,64}$/.test(o.id)) return json({ error: 'bad id' }, 400)
       if (o.op === 'put') {
         const s = JSON.stringify(o.data ?? {})
-        if (s.length > 50000) return json({ error: 'too large' }, 413)
+        if (s.length > (o.col === 'settings' ? 600000 : 50000)) return json({ error: 'too large' }, 413)
         stmts.push(
-          env.DB.prepare('INSERT OR REPLACE INTO formulyar_docs (col, id, data, updated) VALUES (?1, ?2, ?3, ?4)').bind(
+          env.DB.prepare(`INSERT OR REPLACE INTO ${T} (col, id, data, updated) VALUES (?1, ?2, ?3, ?4)`).bind(
             o.col,
             o.id,
             s,
@@ -124,7 +161,7 @@ export async function onRequest({ request, env, params }) {
       } else if (o.op === 'del') {
         // Басқа құрылғылар білуі үшін жазба «өшірілді» деп белгіленеді
         stmts.push(
-          env.DB.prepare('INSERT OR REPLACE INTO formulyar_docs (col, id, data, updated) VALUES (?1, ?2, NULL, ?3)').bind(
+          env.DB.prepare(`INSERT OR REPLACE INTO ${T} (col, id, data, updated) VALUES (?1, ?2, NULL, ?3)`).bind(
             o.col,
             o.id,
             now,

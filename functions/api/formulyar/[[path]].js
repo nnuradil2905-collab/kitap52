@@ -30,7 +30,7 @@ async function schoolInfo(env, T) {
     school: env.FORMULYAR_SCHOOL || (main ? '№52 Б.Аралбаев атындағы орта мектеп кітапханасы' : 'Мектеп кітапханасы'),
     short: main ? '№52 мектеп кітапханасы' : 'Мектеп кітапханасы',
     prefix: main ? '52' : 'F',
-    photo: main ? 'mektep.webp' : null,
+    photo: main ? 'mektep.webp' : 'kitaphana.svg', // басқа мектептерге әдепкі сурет — кітап сөрелері
     only: env.FORMULYAR_ONLY === '1',
   }
   const row = await env.DB.prepare(`SELECT data FROM ${T} WHERE col = 'settings' AND id = 'main'`).first()

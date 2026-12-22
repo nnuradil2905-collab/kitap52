@@ -169,6 +169,10 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:
 .form{display:grid;gap:12px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1a2e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw}
 #gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:linear-gradient(#0f2f73cc,#1747a6b3),var(--photo) center/cover,var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
+/* Көк қабатсыз нұсқа: кітапхана суреті немесе мектеп жүктеген сурет */
+:root.noblue .top{background:linear-gradient(90deg,rgba(14,11,9,.72) 0%,rgba(14,11,9,.38) 45%,rgba(14,11,9,0) 100%),var(--photo) center 38%/cover,#2e1f15}
+:root.noblue #gate{background:linear-gradient(rgba(14,11,9,.45),rgba(14,11,9,.45)),var(--photo) center/cover,#2e1f15}
+@media(max-width:700px){:root.noblue .top{background:linear-gradient(180deg,rgba(14,11,9,.62),rgba(14,11,9,.4)),var(--photo-sm,var(--photo)) center 38%/cover,#2e1f15}}
 footer{border-top:1px solid var(--line);background:var(--bg);padding:18px 0 30px;font-size:13px;color:var(--mut)}
 </style>
 <div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px" id="gSchool">Мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>
@@ -424,7 +428,7 @@ function applyBrand(){const s=S.settings;B={school:s.school||INFO.school,short:s
  B.app=/^\d+$/.test(B.prefix)?'Формуляр '+B.prefix:'Формуляр';
  $('#schoolName').textContent=B.school;$('#gSchool').textContent=B.school;$('#brandNo').textContent=/^\d+$/.test(B.prefix)?'№'+B.prefix:'';
  document.title=B.short+' — электронды формуляр';const am=document.querySelector('meta[name=apple-mobile-web-app-title]');if(am)am.content=B.app;$('#homeLink').hidden=!!INFO.only;
- const rs=document.documentElement.style;if(ph){const u=ph.startsWith('data:')?ph:new URL(ph,location.href).href;rs.setProperty('--photo','url("'+u+'")');rs.setProperty('--photo-sm',ph==='mektep.webp'?'url("'+new URL('mektep-sm.webp',location.href).href+'")':'url("'+u+'")')}else{rs.setProperty('--photo','none');rs.setProperty('--photo-sm','none')}}
+ document.documentElement.classList.toggle('noblue',!!ph&&ph!=='mektep.webp');const rs=document.documentElement.style;if(ph){const u=ph.startsWith('data:')?ph:new URL(ph,location.href).href;rs.setProperty('--photo','url("'+u+'")');rs.setProperty('--photo-sm',ph==='mektep.webp'?'url("'+new URL('mektep-sm.webp',location.href).href+'")':'url("'+u+'")')}else{rs.setProperty('--photo','none');rs.setProperty('--photo-sm','none')}}
 applyBrand();
 fetch(new URL('../api/formulyar/info',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(j){INFO={...INFO,...j};applyBrand()}}).catch(()=>{});
 /* ---------- install (PWA) ---------- */

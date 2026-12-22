@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Формуляр 52">
+<meta name="apple-mobile-web-app-title" content="Формуляр">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>№52 мектеп кітапханасы — электронды формуляр</title>
+<title>Электронды формуляр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <style>
@@ -55,8 +55,8 @@ nav{display:flex;gap:4px;padding-bottom:0}nav a{color:#fff;opacity:.8;text-decor
 <header class="top">
   <div class="wrap hd">
     <div class="brand">
-      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#1747a6"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#4f7fe0"/><text x="24" y="44" font-size="7" font-weight="800" text-anchor="middle" fill="#1747a6" font-family="Inter,sans-serif" id="brandNo">№52</text></svg>
-      <div><h1 id="schoolName">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</h1><p>Электронды формуляр · <span id="st">Жүктелуде…</span></p></div>
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#1747a6"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#4f7fe0"/><text x="24" y="44" font-size="7" font-weight="800" text-anchor="middle" fill="#1747a6" font-family="Inter,sans-serif" id="brandNo"></text></svg>
+      <div><h1 id="schoolName">Мектеп кітапханасы</h1><p>Электронды формуляр · <span id="st">Жүктелуде…</span></p></div>
     </div>
     <div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="Іздеу: оқушы, сынып, кітап, автор, инв. нөмір"><div id="sres" hidden></div></div>
     <button id="instB" class="btn w" hidden>Телефонға орнату</button><button id="setB" class="btn w">Баптаулар</button>
@@ -171,7 +171,7 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:
 #gate[hidden],[hidden]{display:none!important}#gate{position:fixed;inset:0;z-index:40;background:linear-gradient(#0f2f73cc,#1747a6b3),var(--photo) center/cover,var(--hd);display:grid;place-items:center;padding:16px}.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:12px}.gbox h2{margin:8px 0 0;font-size:26px}.gbox label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#gmsg{color:var(--r);font-weight:600}#gmsg code{background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
 footer{border-top:1px solid var(--line);background:var(--bg);padding:18px 0 30px;font-size:13px;color:var(--mut)}
 </style>
-<div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px" id="gSchool">№52 Б.Аралбаев атындағы орта мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>
+<div id="gate" hidden><form id="lf" class="gbox"><svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1747a6"/><path d="M11 14c5-2 9-1 13 2v20c-4-3-8-4-13-2z" fill="#fff"/><path d="M37 14c-5-2-9-1-13 2v20c4-3 8-4 13-2z" fill="#a9c2ff"/></svg><h2>Электронды формуляр</h2><p class="mut" style="margin-top:-6px" id="gSchool">Мектеп кітапханасы</p><div id="gmsg"></div><div id="gfields"><label>Логин<input id="lLogin" autocomplete="username" value="kitaphana" required></label><label>Құпиясөз<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" id="lGo">Кіру</button></div></form></div>
 <dialog id="dlg"><div id="dlgB"></div></dialog>
 <div id="toast" hidden></div>
 <footer class="wrap">Деректер Cloudflare-де сақталады. Құпиясөзді ешкімге бермеңіз. Оқушылардың ЖСН сияқты артық дербес деректерін енгізбеңіз. <span id="homeLink">· <a href="../" style="color:inherit">KITAP 52 басты беті</a></span></footer>
@@ -419,7 +419,7 @@ $('#setB').onclick=()=>{openDlg(`<h3>Баптаулар</h3><div class="form"><l
  const sd=$('#sDemo');if(sd)sd.onclick=async()=>{if(!await ask('Барлық мысал оқырмандар, кітаптар және беру жазбалары өшіріледі. Жалғастыру керек пе?','Өшіру'))return;toast('Өшірілуде…');const ps=[];for(const c of['loans','readers','books'])for(const[id,x]of[...S[c]])if(x.demo)ps.push(del(c,id));await Promise.all(ps);toast('Мысал деректер өшірілді')}};
 
 /* ---------- brand (мектеп) ---------- */
-let INFO={school:'№52 Б.Аралбаев атындағы орта мектеп кітапханасы',short:'№52 мектеп кітапханасы',prefix:'52',photo:'mektep.webp',only:false},B={};
+let INFO={school:'Мектеп кітапханасы',short:'Мектеп кітапханасы',prefix:'F',photo:null,only:false},B={};
 function applyBrand(){const s=S.settings;B={school:s.school||INFO.school,short:s.short||INFO.short,prefix:s.prefix||INFO.prefix};const ph=s.photo===''?null:(s.photo||INFO.photo);
  B.app=/^\d+$/.test(B.prefix)?'Формуляр '+B.prefix:'Формуляр';
  $('#schoolName').textContent=B.school;$('#gSchool').textContent=B.school;$('#brandNo').textContent=/^\d+$/.test(B.prefix)?'№'+B.prefix:'';

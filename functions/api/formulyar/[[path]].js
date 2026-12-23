@@ -23,6 +23,16 @@ async function ensureTable(env, T) {
   ready.add(T)
 }
 
+// Қорғаныс: уақыт белгісі болашақта тұрған жазбаларды (мысалы, қате импорттан кейін)
+// қазіргі уақытқа түзетеді. Мазмұнына (data) тимейді, тек updated өзгереді.
+// Әр кестеге минутына ең көбі бір рет орындалады; әдетте бірде-бір жолға тимейді.
+const futureChecked = new Map()
+async function fixFuture(env, T, now) {
+  if (now - (futureChecked.get(T) || 0) < 60e3) return
+  futureChecked.set(T, now)
+  await env.DB.prepare(`UPDATE ${T} SET updated = ?1 WHERE updated > ?2`).bind(now, now + 60e3).run()
+}
+
 // Мектептің атауы мен суреті (кіру бетіне де керек, сондықтан құпиясөзсіз беріледі)
 async function schoolInfo(env, T) {
   const main = T === 'formulyar_docs'
@@ -128,6 +138,7 @@ export async function onRequest({ request, env, params }) {
   if (path === 'data' && method === 'GET') {
     const since = Math.max(0, parseInt(new URL(request.url).searchParams.get('since')) || 0)
     const now = Date.now()
+    await fixFuture(env, T, now)
     const { results } = await env.DB.prepare(
       `SELECT col, id, data, updated FROM ${T} WHERE updated > ?1` + (since ? '' : ' AND data IS NOT NULL'),
     )
